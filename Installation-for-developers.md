@@ -38,7 +38,7 @@ Setup your database schema (Note: if you followed the [quickstart guide](https:/
 
 - **Install Python 2.7 and [set up virtualenv](http://docs.python-guide.org/en/latest/dev/virtualenvs/)**
 
-([Click here for example instructions on installing Python on Mac OS X](http://docs.python-guide.org/en/latest/starting/install/osx/))
+    [Click here for example instructions on installing Python on Mac OS X](http://docs.python-guide.org/en/latest/starting/install/osx/)
 
 - **Install Deploy Board requirements**: Use your virtualenv
 ```
