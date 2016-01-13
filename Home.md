@@ -44,7 +44,7 @@
 Teletraan is distributed under [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
 
 
-## Help
+### Help
 If you have any questions or comments, you can reach us at [teletraan-users@googlegroups.com](https://groups.google.com/forum/#!forum/teletraan-users).
 
 
