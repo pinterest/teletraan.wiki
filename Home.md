@@ -41,6 +41,8 @@
 - [How to contribute](https://github.com)
 
 ### License
+Teletraan is distributed under `Apache License, Version 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>`_.
+
 
 ## Help
 -----
