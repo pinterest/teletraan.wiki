@@ -46,8 +46,7 @@ Teletraan is distributed under [Apache License, Version 2.0](http://www.apache.o
 
 ## Help
 -----
-[TODO: get google groups email for helpline ex: pinball-users@googlegroups.com
-]
+If you have any questions or comments, you can reach us at [https://groups.google.com/forum/#!forum/teletraan-users](https://groups.google.com/forum/#!forum/teletraan-users).
 
 
 
