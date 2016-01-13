@@ -1,0 +1,56 @@
+### Architecture and Terminology
+- [Architecture and Terminology](https://github.com/pinterest/teletraan/wiki/Introduction)
+
+### Quick Start
+- [Quickstart guide](https://github.com/pinterest/teletraan/wiki/Quickstart-Guide)
+
+### Integrate with Teletraan
+- [Integrate Teletraan with existing release workflow](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan)
+
+### Set up development environment
+- [Installation instructions for developers](https://github.com/pinterest/teletraan/wiki/Installation-for-developers)
+
+### Roadmap
+
+### Using Teletraan
+* [Creating a new environment](https://github.com/pinterest/teletraan/wiki/Creating-a-new-environment)
+* [Publishing a build](https://github.com/pinterest/teletraan/wiki/Publishing-a-build)
+* [Performing a deploy](https://github.com/pinterest/teletraan/wiki/Performing-a-deploy)
+* [Performing a rollback](https://github.com/pinterest/teletraan/wiki/Performing-a-rollback)
+* [Promoting a deploy](https://github.com/pinterest/teletraan/wiki/Promoting-to-a-stage)
+* [Setting up capacity configs](https://github.com/pinterest/teletraan/wiki/Setting-up-capacity-configs)
+* [Configuring auto deploy](https://github.com/pinterest/teletraan/wiki/Configuring-auto-deploy)
+* [Setting up script configs](https://github.com/pinterest/teletraan/wiki/Setting-up-script-configs)
+* [Setting up service metrics](https://github.com/pinterest/teletraan/wiki/Setting-up-service-metrics)
+* [Setting up webhooks](https://github.com/pinterest/teletraan/wiki/Setting-up-webhooks)
+* [Setting up user roles](https://github.com/pinterest/teletraan/wiki/Setting-up-user-roles)
+* [Creating script tokens](https://github.com/pinterest/teletraan/wiki/Creating-script-tokens)
+
+### Service API doc
+* [API documentation information](https://github.com/pinterest/teletraan/wiki/API-documentation-info)
+* [Markdown documentation in Teletraan repo](https://github.com/pinterest/teletraan/tree/master/docs/api)
+
+### Maintainers
+- [Baogang Song](https://github.com/sbaogang)
+- [Jinru He](https://github.com/jinruh)
+- [Nick DeChant](https://github.com/nickdechant)
+- [Linda Lo](https://github.com/yujunglo)
+
+### Contributing
+- [Contributors](https://github.com/pinterest)
+- [How to contribute](https://github.com)
+
+### License
+
+## Help
+-----
+[TODO: get google groups email for helpline ex: pinball-users@googlegroups.com
+]
+
+
+
+
+
+
+
+
