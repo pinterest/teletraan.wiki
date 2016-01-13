@@ -9,7 +9,7 @@ You can contribute in many ways:
 Types of Contributions
 ----------------------
 
-Report Bugs
+### Report Bugs
 ~~~~~~~~~~~
 
 Report bugs at https://github.com/pinterest/teletraan/issues
@@ -20,24 +20,24 @@ If you are reporting a bug, please include:
 * Any details about your local setup that might be helpful in troubleshooting.
 * Detailed steps to reproduce the bug.
 
-Fix Bugs
+### Fix Bugs
 ~~~~~~~~
 
 Look through the GitHub issues for bugs. Anything tagged with "bug"
 is open to whoever wants to implement it.
 
-Implement Features
+### Implement Features
 ~~~~~~~~~~~~~~~~~~
 
 Look through the GitHub issues for features. Anything tagged with "feature"
 is open to whoever wants to implement it.
 
-Write Documentation
+### Write Documentation
 ~~~~~~~~~~~~~~~~~~~
 
 Additional clarifying documentation is always welcome. You can add documentation through doc strings or learn more about contributing/changing the api docs by visiting the [API documentation info](https://github.com/pinterest/teletraan/wiki/API-documentation-info) page.
 
-Submit Feedback
+### Submit Feedback
 ~~~~~~~~~~~~~~~
 
 The best way to send feedback is to file an issue at
@@ -49,7 +49,7 @@ If you are proposing a feature:
 * Keep the scope as narrow as possible, to make it easier to implement.
 
 
-Get Started!
+### Get Started!
 ------------
 
 [Installation for developers](https://github.com/pinterest/teletraan/wiki/Installation-for-developers)
