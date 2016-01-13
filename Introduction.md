@@ -1,0 +1,48 @@
+### Architecture
+![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/TeletraanDesign.png)
+
+### Teletraan Services
+Teletraan services are backend RESTful services providing the core deployment support. There are basically 3 major function categories, Teletraan service, worker and agent service. They share the same code base and could be configured to run either as one single service or multiple dedicated services, especially if you have larger fleets. At Pinterest, we run Teletraan service and Teletraan Agent Service separately.
+
+* **Teletraan Service**
+
+The RESTful service that interacts with deploy board UI and command line requests. It handles most of the Teletraan service API calls such as maintain environment, deploys, etc..  
+
+* **Teletraan Agent Service**
+
+The RESTful service that interacts with Deploy Agents. Every [Deploy Agent](https://github.com/pinterest/teletraan/wiki/Deploy-Agent) queries Teletraan Agent service periodically for deploy instructions. Even though the Agent Service handles only one API call, ping(), but it is usually the most busy one. Teletraan Agent Service can be configured to run along with Teletraan Service in the same process.
+
+* **Teletraan Worker**
+
+This is a collection of java processes to handle Teletraan async jobs, such as keeping auto deploy schedules, cleaning up obsoleted hosts, etc.. Teletraan Workers can be configured to run along with Teletraan service in the same process.
+
+### Deploy Agent
+Deploy agent is a simple Python script running on every host. It pulls deploy instructions from Teletraan Service or Teletraan Agent Service periodically and executes the corresponding Deploy Scripts on the host. See [Deploy Agent](https://github.com/pinterest/teletraan/wiki/Deploy-Agent) for details. 
+
+### Deploy Board
+Deploy Board is the web UI of Teletraan. See the step-by-step [instructions](https://github.com/pinterest/teletraan/wiki#using-teletraan) for how to use Deploy Board UI.
+
+### Important Terminology
+* **Environment**
+
+An environment is an abstract concept corresponding to a service that will be deployed. An environment has one or many stages, which are the concrete server entities containing deploy configs and actual deploys.
+
+* **Stage**
+
+An environment stage contains one currently active deploy, all the past deploys and deploy related configs (Success Threshold, Max Concurrent Deploy Hosts, Build Name, Capacity, Auto Deploy), and more. It is recommended to create as many stages as needed. Teletraan makes it very easy to create a new stage. At Pinterest, services usually have beta, canary and prod stages.
+
+* **Deploy**
+
+A deploy contains all the information for a particular service deployment, such as build, deploy status, operator, dates etc.
+
+* **Build**
+
+A build represents a particular code change and build artifact. It has an url where the build artifact can be downloaded, and information such as repo, commit, and build url, so we can fetch more code info needed. 
+
+* **Build Name**
+
+Build also contains Build Name. It it very important to match the Build Name in Environment Stage configuration for builds to show up in that stage. See [Publishing a build](https://github.com/pinterest/teletraan/wiki/Publishing-a-build) and [Creating a new environment](https://github.com/pinterest/teletraan/wiki/Creating-a-new-environment) for more details.
+
+* **Capacity**
+
+Capacity represents the hosts to deploy, or deploy targets. Capacity could be a collection of individual hosts or groups. See [Setting up capacity configs](https://github.com/pinterest/teletraan/wiki/Setting-up-capacity-configs) for more details.
