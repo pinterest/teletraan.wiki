@@ -37,7 +37,7 @@
 - [Linda Lo](https://github.com/yujunglo)
 
 ### Contributing
-- [Contributors](https://github.com/pinterest)
+- [Contributors](https://github.com/pinterest/teletraan/blob/master/AUTHORS.md)
 - [How to contribute](https://github.com/pinterest/teletraan/wiki/How-to-contribute)
 
 ### License
@@ -46,7 +46,6 @@ Teletraan is distributed under [Apache License, Version 2.0](http://www.apache.o
 
 ### Help
 If you have any questions or comments, you can reach us at [teletraan-users@googlegroups.com](https://groups.google.com/forum/#!forum/teletraan-users).
-
 
 
 
