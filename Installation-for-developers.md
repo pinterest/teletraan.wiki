@@ -53,7 +53,7 @@ Setup your database schema (Note: if you followed the [quickstart guide](https:/
 ```
 
 ### Deploy Agent
-- **Install Deploy Agent requirements**: Use your virtualenv:
+- **Install Deploy Agent requirements**: Use your virtualenv
 ```
   (venv)$ cd deploy-agent
   (venv)$ python setup.py build --force
