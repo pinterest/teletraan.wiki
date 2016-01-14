@@ -4,7 +4,7 @@ Teletraan is currently supported on Mac OS X and Linux.
 ### Quickstart Installation
 
 ### Vagrant Option
-[If you have Vagrant installed](http://www.vagrantup.com/downloads), you can run Teletraan quickstart with the following commands. Depending on your system, it may ask for your computer admin password to install virtualbox related dependencies:
+[If you have Vagrant installed](http://www.vagrantup.com/downloads), you can install and run Teletraan quickstart with a few short commands. Depending on your system, it may ask for your computer admin password to install virtualbox related dependencies:
 
 ```
     $ cd teletraan/Vagrant
