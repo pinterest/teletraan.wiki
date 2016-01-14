@@ -18,6 +18,62 @@ Teletraan is currently supported on Mac OS X and Linux.
 
 - **Download and run [quickstart.sh](dfdfdgfdgg)**
 
+```
+#!/bin/bash -ex
+#
+# This script downloads, installs, and runs the needed files for the Teletraan quickstart demo
+
+echo "Download and running Teletraan services..."
+
+RELEASE_VERSION=v1.0.0
+DEPLOY_SERVICE_VERSION=a5a1657
+DEPLOY_BOARD_VERSION=a5a1657
+DEPLOY_SENTINEL_VERSION=a5a1657
+AGENT_VERSION=1.1.9
+
+cd ~
+mkdir teletraan-demo
+
+cd ~/teletraan-demo
+mkdir deploy-service
+curl -L https://github.com/pinterest/teletraan/releases/download/${RELEASE_VERSION}/teletraan-service-${DEPLOY_SERVICE_VERSION}.tar.gz | tar zxf - -C deploy-service
+echo "Teletraan server downloaded"
+sed -i '' 's/type: mysql/#type: mysql/' ./deploy-service/bin/server.yaml
+sed -i '' 's/host: localhost/#host: localhost/' ./deploy-service/bin/server.yaml
+sed -i '' 's/port: 3306/#port: 3306/' ./deploy-service/bin/server.yaml
+sed -i '' 's/userName: root/#userName: root/' ./deploy-service/bin/server.yaml
+sed -i '' 's/password:/#password:/' ./deploy-service/bin/server.yaml
+sed -i '' 's/pool: 10:50:20:5/#pool: 10:50:20:5/' ./deploy-service/bin/server.yaml
+sed -i '' 's/#type: embedded/type: embedded/' ./deploy-service/bin/server.yaml
+sed -i '' 's/#workDir: \/tmp\/teletraan\/db/workDir: \/tmp\/teletraan\/db/' ./deploy-service/bin/server.yaml
+echo "Edited server.yaml to user embedded database"
+./deploy-service/bin/run_server.sh &
+echo "Teletraan server is running"
+
+cd ~/teletraan-demo
+virtualenv ./venv
+source ./venv/bin/activate
+mkdir deploy-board
+curl -L https://github.com/pinterest/teletraan/releases/download/${RELEASE_VERSION}/deploy-board-${DEPLOY_BOARD_VERSION}.tar.gz | tar zxf - -C deploy-board --strip-components=1
+echo "Deploy board downloaded"
+cd deploy-board
+pip install -r requirements.txt
+mkdir /tmp/deploy_board
+./run.sh >& /tmp/deploy_board/access.log &
+echo "Deploy board is running"
+
+cd ~/teletraan-demo
+curl -L https://github.com/pinterest/teletraan/releases/download/${RELEASE_VERSION}/deploy-sentinel-${DEPLOY_SENTINEL_VERSION}.tar.gz | tar zxf - -C deploy-sentinel --strip-components=1
+echo "Deploy sentinel downloaded"
+
+cd ~/teletraan-demo
+curl -L https://github.com/pinterest/teletraan/releases/download/${RELEASE_VERSION}/deploy-agent-${AGENT_VERSION}.zip
+echo "Deploy agent downloaded"
+pip install deploy-agent==${AGENT_VERSION} --find-links=file:///home/vagrant/teletraan-demo/deploy-agent-${AGENT_VERSION}.zip
+
+echo "Completed Teletraan installation. Access http://localhost:8888 to try it out!"
+```
+
 ### Run Demo
 
 Now that we have Teletraan up and running, we need to configure it. 
