@@ -10,7 +10,8 @@ Teletraan is currently supported on Mac OS X and Linux.
     $ cd teletraan/Vagrant
     $ vagrant up
 ```
-Teletraan is currently supported on Mac OS X and Linux.
+
+### Manual Option
 
 - [Set up virtualenv on your machine](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
 
