@@ -1,6 +1,11 @@
-### Make your service application deployable
+To plugin Teletraan into your existing release workflow, you would need to
+* Make service deployable
+* Run Deploy Agent on every host
+* Provide 
 
-- Add Deploy Scripts
+## Make your service application deployable
+
+#### Add Deploy Scripts
 Teletraan can deploy services written in any programming language, as long as any of the following deploy scripts packaged into your service build artifacts:
 * **PRE_DOWNLOAD**  
 Before deploy agent download the build. If build download might affect your service in anyway, you might want to use this opportunity to shutdown your service first. In general this script is seldom used.
@@ -30,13 +35,13 @@ teletraan/serverx/RESTARTING
 teletraan/serverx/POST_RESTART
 teletraan/servery/RESTARTING
 ```
-- Host level deploys take the following steps:
+#### Host level deploy cycle
 ```
 UNKNOWN->PRE_DOWNLOAD->[DOWNLOADING]->POST_DOWNLOAD->[STAGING]->PRE_RESTART->RESTARTING->POST_RESTART->SERVING_BUILD
 ```
 As you might have already guessed, deploy agent executes the corresponding deploy scripts (exact match) in each of the steps except DOWNLOADING and STAGING, which are reserved by Teletraan to download the build artifacts, untar, create symbolic links and change permissions etc. It is generally not recommended to mess with these build artifacts, directories, links manually on host. 
 
-- Pass Environment Variables to Deploy Scripts
+#### Pass Environment Variables to Deploy Scripts
 
 Deploy agent passes the following environment variables to Deploy Scripts when invoking them:
 * Environment Related
@@ -58,27 +63,27 @@ Deploy agent passes the following environment variables to Deploy Scripts when i
   * TARGET
   * BUILDS_DIR
 
-### Customized Environment Variables  
+#### Customized Environment Variables  
 You can also define a set of Environment Variables through [Script Config](https://github.com/pinterest/teletraan/wiki/Script-configs) in the deployboard UI. They will be passed to all the Deploy Scripts when executing them. It gives Teletraan server extra power to control deploy agents and the services. For example, one can define _LOG_LEVEL_ in the Script Config section on deployboard. Without creating a new build and deploy, one can simply change the _LOG_LEVEL_ on deployboard, restart the current deploy, and the service will start to generate different level logging.
 
-### Script Templates
+#### Use Script Templates
 Any scripts or config files with .tmpl suffix under _teletraan_ directory will be examined by Deploy Agent in STAGING step. Any variables in these files in the form of {$TELETRAAN_VALUE1:default} will either be replaced by [Script Config](https://github.com/pinterest/teletraan/wiki/Script-configs) in the deployboard UI, or if missing in the UI it will use the default value. This feature is important when these .tmpl files will be used outside Deploy Agent scripts scope. Once transformed, the .tmpl suffix will be dropped. 
 
-### Run Deploy Agents
+## Run Deploy Agents
 
 Deploy Agent can be run either in a long-running daemon mode or a command mode, which will exit for each run. It is up to you to decide which way to use to best fit your infrastructure. At Pinterest we use cronjob to run it every minute:
 ```
 * * * * * /mnt/deployd_venv/bin/deploy-agent -f /etc/deployagent.conf >/var/log/deployd/deploy-start.log 2>&1
 ```
 
-### Customize Deploy Agent
+#### Customize Deploy Agent
 
-Deploy Agent uses config file to customize. A complete list of config directives could be found at [here](). In particular the following directives are worth to be reiterated here:
+Deploy Agent uses config file to customize. A sample config file could be found at [here](https://github.com/pinterest/teletraan/blob/master/deploy-agent/deployd/conf/agent.conf). In particular the following directives are worth to reiterate:
 * deploy_agent_dir  
 This is the directory Deploy Agent put its important deploy status files. In particular:
   * env_status
   * host_info
-* builds_dir  
+  * builds_dir  
 This is where Deploy Agent stores every build artifacts and staging area. It will keep up to [num_builds_to_retain]() builds. More importantly, it will maintain a symbolic link /mnt/<ENV_NAME> points to the latest build. As you might have guessed, rollback to the version still on the host will simply switch the symbolic link to point to the older build bypassing the DOWNLOADING and STAGING steps.
 * log_directory  
 This is where Deploy Agent keeps all its logs. Particularly, _deploy-agent.log_ is the Deploy Agent's own log, and _<ENV_NAME>.log_ is the log of executing service Deploy Scripts.
@@ -99,23 +104,20 @@ The number of packages to retain under the <builds_dir> directory. Default is 2 
 * max_tail_bytes  
 The maximum number of bytes to store the script error message. Default is 10240 bytes.
 
+## Provide Host Info File
+Deploy Agent prefers to run with a host_info file on host. Without host_info file, Deploy Agent will still be able to communicate with Teletraan server. But in this case, Deploy Agent will only provide server its hostname. One can certainly associate individual host with a particular Deploy Environment, but the real power of Teletraan comes when associating a cluster of, or a group of, hosts with a particular environment. Whenever new hosts are provisioned to be part of certain group, Teletraan will make sure these new hosts running on the same version of code as the rest of the existing members in that group. See [Capacity Config](https://github.com/pinterest/teletraan/wiki/Capacity-config) for more details on how to associate hosts and groups with certain deploy environment.   
 
-### Host Info File
-One can certainly associate individual hosts with a particular Deploy Environment, but the real power of Teletraan comes when associating a cluster of, or a group of, hosts with a particular environment. Whenever new hosts are provisioned to be part of certain group, Teletraan will make sure these new hosts running on the same version of code as the rest of the existing members in that group. See [Capacity Config](https://github.com/pinterest/teletraan/wiki/Capacity-config) for more details on how to associate hosts and groups with certain deploy environment.   
+We could make Teletraan itself to have the ability managing group membership, but we decided to have the host provisioning process to provide a host_info file on each host instead. Not only we think this is something the provisioning process should provide or should easily provide (Puppet group?), but also it simplifies Teletraan. That said, we are open to any future support of managing group membership directly through Teletraan, either through Teletraan server side tagging, or other means.
 
-To make Teletraan less opinionated on how Cluster or Group being defined, and to make Teletraan easily integrates with different Configuration Management systems and Cloud technologies, we decided to have the host provisioning process to provide a host_info File on each host in the very beginning. for example:  
+A host_info file could look like:  
 ```
 >cat /mnt/deployd/host_info 
 groups=prod,servicex
 id=i-dcbcee23
 host=service-x-001
 ```
-We believe this file should be easily produced by most of the provisioning process. Notice that there could be multiple groups for a host, which basically makes a group hierarchy. Teletraan supports deploying multiple services onto the same host. Combining with the group hierarchy, Teletraan provides a powerful way to deploy services to different scope of hosts. In the above example, a more basic service could be deployed to all prod hosts, including all the hosts belong to servicex. 
+Notice that there could be multiple groups for a host, which basically makes a group hierarchy. Teletraan supports deploying multiple services onto the same host. Combining with the group hierarchy, Teletraan provides a powerful way to deploy services to different scope of hosts. In the above example, a more basic service could be deployed to all prod hosts, including all the hosts belong to servicex. 
 
 The location of this host_info File can be customized through Deploy Agent config file.
 
-We noticed that have group membership directly supported by Teletraan has it usage. We would support this feature, through Teletraan server side tagging, or through other means, in the future.
-
-### Publish Builds
-
-### Customize Teletraan Services
+#### Publish Builds
