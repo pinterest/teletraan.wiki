@@ -52,6 +52,8 @@ Setup your database schema (Note: if you followed the [quickstart guide](https:/
  (venv)$ ./run.sh
 ```
 
+- With Teletraan server and Deploy Board running, you can now checkout the Teletraan webapp [at the default local address](http://127.0.0.1:8888/).
+
 ### Deploy Agent
 - **Install Deploy Agent requirements**: Use your virtualenv
 ```
