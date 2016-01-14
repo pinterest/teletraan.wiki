@@ -10,7 +10,7 @@ The RESTful service that interacts with deploy board UI and command line request
 
 * **Teletraan Agent Service**
 
-The RESTful service that interacts with Deploy Agents. Every [Deploy Agent](https://github.com/pinterest/teletraan/wiki/Deploy-Agent) queries Teletraan Agent service periodically for deploy instructions. Even though the Agent Service handles only one API call, ping(), but it is usually the most busy one. Teletraan Agent Service can be configured to run along with Teletraan Service in the same process.
+The RESTful service that interacts with Deploy Agents. Every Deploy Agent queries Teletraan (Agent) service periodically for deploy instructions. Even though the Agent Service handles only one API call, ping(), but it is usually the most busy one. Teletraan Agent Service can be configured to run along with Teletraan Service in the same process.
 
 * **Teletraan Worker**
 
