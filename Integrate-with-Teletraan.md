@@ -1,7 +1,20 @@
 To plugin Teletraan into your existing release workflow, you would need to
+* Run Teletraan services
+* Run Deploy Board
 * Make service deployable
 * Run Deploy Agent on every host
-* Provide 
+* Provide host_info on every host (optional)
+* Publish builds
+
+## Run Teletraan services in production
+
+## Run DeployBoard in production
+
+All the Teletraan services and Deployboard start scripts we provided out of box is not particularly production worthy. It is up to you to make
+
+https://github.com/pinterest/teletraan/blob/master/deploy-service/teletraanservice/bin/server.yaml
+
+Also see [Installation](https://github.com/pinterest/teletraan/wiki/Installation-for-developers) on how to setup Teletraan for development. 
 
 ## Make your service application deployable
 
@@ -104,7 +117,7 @@ The number of packages to retain under the <builds_dir> directory. Default is 2 
 * max_tail_bytes  
 The maximum number of bytes to store the script error message. Default is 10240 bytes.
 
-## Provide Host Info File
+## Provide Host Info File (optional)
 Deploy Agent prefers to run with a host_info file on host. Without host_info file, Deploy Agent will still be able to communicate with Teletraan server. But in this case, Deploy Agent will only provide server its hostname. One can certainly associate individual host with a particular Deploy Environment, but the real power of Teletraan comes when associating a cluster of, or a group of, hosts with a particular environment. Whenever new hosts are provisioned to be part of certain group, Teletraan will make sure these new hosts running on the same version of code as the rest of the existing members in that group. See [Capacity Config](https://github.com/pinterest/teletraan/wiki/Capacity-config) for more details on how to associate hosts and groups with certain deploy environment.   
 
 We could make Teletraan itself to have the ability managing group membership, but we decided to have the host provisioning process to provide a host_info file on each host instead. Not only we think this is something the provisioning process should provide or should easily provide (Puppet group?), but also it simplifies Teletraan. That said, we are open to any future support of managing group membership directly through Teletraan, either through Teletraan server side tagging, or other means.
@@ -120,4 +133,6 @@ Notice that there could be multiple groups for a host, which basically makes a g
 
 The location of this host_info File can be customized through Deploy Agent config file.
 
-#### Publish Builds
+## Publish Builds
+
+Add [Publish Build](https://github.com/pinterest/teletraan/wiki/Publishing-a-build) as the last step of build pipeline. Once published, this build is available for future deploys. 
