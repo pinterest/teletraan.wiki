@@ -1,20 +1,21 @@
 To plugin Teletraan into your existing release workflow, you would need to
-* Run Teletraan services
-* Run Deploy Board
+* [Run Teletraan Services and DeployBoard](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-teletraan-services-and-deployboard)
+* [Run DeployBoard](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-deployboard)
+* How do we run Teletraan at Pinterest (optional)
 * Make service deployable
 * Run Deploy Agent on every host
 * Provide host_info on every host (optional)
 * Publish builds
 
-## Run Teletraan services in production
+## Run Teletraan Services and DeployBoard
 
-## Run DeployBoard in production
+The [Installation](https://github.com/pinterest/teletraan/wiki/Installation-for-developers) section explains how to setup Teletraan for development. These out-of-box Teletraan service [Start Script](https://github.com/pinterest/teletraan/blob/master/deploy-service/teletraanservice/bin/run_server.sh) and [Config](https://github.com/pinterest/teletraan/blob/master/deploy-service/teletraanservice/bin/server.yaml), and, DeployBoard [Start Script](https://github.com/pinterest/teletraan/blob/master/deploy-board/run.sh) and [manage.py](https://github.com/pinterest/teletraan/blob/master/deploy-board/manage.py), are for development purpose. You are recommended to create new config files and start scripts for production. Refer to the comments in config yaml file and manage.py for more details. 
 
-All the Teletraan services and Deployboard start scripts we provided out of box is not particularly production worthy. It is up to you to make
+## How do we run Teletraan at Pinterest
 
-https://github.com/pinterest/teletraan/blob/master/deploy-service/teletraanservice/bin/server.yaml
+We use Teletraan to deploy Teletraan at Pinterest. Basically we use Production Teletraan to deploy Teletraan code changes to Integration Teletraan. And then we test the new code and make sure everything is expected, and then deploy the changes to Production Teletraan using the Integration Teletraan.
 
-Also see [Installation](https://github.com/pinterest/teletraan/wiki/Installation-for-developers) on how to setup Teletraan for development. 
+As you can see in the next [Make your service application deployable](), 
 
 ## Make your service application deployable
 
@@ -118,6 +119,7 @@ The number of packages to retain under the <builds_dir> directory. Default is 2 
 The maximum number of bytes to store the script error message. Default is 10240 bytes.
 
 ## Provide Host Info File (optional)
+
 Deploy Agent prefers to run with a host_info file on host. Without host_info file, Deploy Agent will still be able to communicate with Teletraan server. But in this case, Deploy Agent will only provide server its hostname. One can certainly associate individual host with a particular Deploy Environment, but the real power of Teletraan comes when associating a cluster of, or a group of, hosts with a particular environment. Whenever new hosts are provisioned to be part of certain group, Teletraan will make sure these new hosts running on the same version of code as the rest of the existing members in that group. See [Capacity Config](https://github.com/pinterest/teletraan/wiki/Capacity-config) for more details on how to associate hosts and groups with certain deploy environment.   
 
 We could make Teletraan itself to have the ability managing group membership, but we decided to have the host provisioning process to provide a host_info file on each host instead. Not only we think this is something the provisioning process should provide or should easily provide (Puppet group?), but also it simplifies Teletraan. That said, we are open to any future support of managing group membership directly through Teletraan, either through Teletraan server side tagging, or other means.
@@ -135,4 +137,4 @@ The location of this host_info File can be customized through Deploy Agent confi
 
 ## Publish Builds
 
-Add [Publish Build](https://github.com/pinterest/teletraan/wiki/Publishing-a-build) as the last step of build pipeline. Once published, this build is available for future deploys. 
+Add [Publish Build](https://github.com/pinterest/teletraan/wiki/Publishing-a-build) as the last step of your build pipeline. Once published, the build is available for deploys. 
