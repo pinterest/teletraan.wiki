@@ -2,7 +2,7 @@
 ![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/TeletraanDesign.png)
 
 ### Teletraan Services
-Teletraan services are backend RESTful services providing the core deployment support. There are basically 3 major function categories, Teletraan service, worker and agent service. They share the same code base and could be configured to run either as one single service or multiple dedicated services, especially if you have larger fleets. At Pinterest, we run Teletraan service and Teletraan Agent Service separately.
+Teletraan services are the backend RESTful services providing the core deployment support. There are basically 3 major function categories, Teletraan service, Teletraan worker and Teletraan agent service. They share the same code base and could be configured to run either as one single service or multiple dedicated services. At Pinterest, we run Teletraan service and Teletraan Agent Service separately.
 
 * **Teletraan Service**
 
