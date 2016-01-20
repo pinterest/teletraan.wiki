@@ -1,23 +1,23 @@
 To plugin Teletraan into your existing release workflow, you would need to
-* [Run Teletraan Services and DeployBoard](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-teletraan-services-and-deployboard)
-* [Run DeployBoard](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-deployboard)
-* How do we run Teletraan at Pinterest (optional)
-* Make service deployable
-* Run Deploy Agent on every host
-* Provide host_info on every host (optional)
-* Publish builds
+* [Run Teletraan Services and DeployBoard in Production](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-teletraan-services-and-deployboard-in-production)
+* [Make application deployable](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-teletraan-services-and-deployboard-in-production)
+* [Run Deploy Agent](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-teletraan-services-and-deployboard-in-production)
+* [Provide host_info](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-teletraan-services-and-deployboard-in-production)
+* [Publish builds](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-teletraan-services-and-deployboard-in-production)
 
-## Run Teletraan Services and DeployBoard
+## Run Teletraan Services and DeployBoard In Production
 
-The [Installation](https://github.com/pinterest/teletraan/wiki/Installation-for-developers) section explains how to setup Teletraan for development. These out-of-box Teletraan service [Start Script](https://github.com/pinterest/teletraan/blob/master/deploy-service/teletraanservice/bin/run_server.sh) and [Config](https://github.com/pinterest/teletraan/blob/master/deploy-service/teletraanservice/bin/server.yaml), and, DeployBoard [Start Script](https://github.com/pinterest/teletraan/blob/master/deploy-board/run.sh) and [manage.py](https://github.com/pinterest/teletraan/blob/master/deploy-board/manage.py), are for development purpose. You are recommended to create new config files and start scripts for production. Refer to the comments in config yaml file and manage.py for more details. 
+The [Installation](https://github.com/pinterest/teletraan/wiki/Installation-for-developers) section explains how to setup Teletraan for development. The out-of-box Teletraan service [Start Script](https://github.com/pinterest/teletraan/blob/master/deploy-service/teletraanservice/bin/run_server.sh) & [Config](https://github.com/pinterest/teletraan/blob/master/deploy-service/teletraanservice/bin/server.yaml) and the DeployBoard [Start Script](https://github.com/pinterest/teletraan/blob/master/deploy-board/run.sh) & [manage.py](https://github.com/pinterest/teletraan/blob/master/deploy-board/manage.py) are for development purpose. You are recommended to create new config files and start scripts for production. Refer to the comments in config yaml file and manage.py for more details.
 
-## How do we run Teletraan at Pinterest
+We use Teletraan to deploy Teletraan at Pinterest. Basically we use a Production Teletraan service to deploy Teletraan code changes to an Integration Teletraan cluster. We test the new code and make sure the new Integration Teletraan service works as expected, and then promote the changes to Production Teletraan service, using the Integration Teletraan service. To be able to deploy Teletraan using Teletraan, we made the Teletraan code [Deployable]() by creating a teletraan directory under the Teletraan source tree, and added the production start scripts and configuration files under it. We did the same thing for DeployBoard as well. We also have the following tips we'd like to share:
 
-We use Teletraan to deploy Teletraan at Pinterest. Basically we use Production Teletraan to deploy Teletraan code changes to Integration Teletraan. And then we test the new code and make sure everything is expected, and then deploy the changes to Production Teletraan using the Integration Teletraan.
+* We run Teletraan service and Teletraan Agent service in separate clusters
+* We run multiple deployboard process on the same box behind an nginx HTTP server
+* Every host we provisioned has host-info and DeployAgent installed. The DeployAgents are configured to run every min as a cron job
+* We created a python package, deploy-utils, for applications to share for some common routines, such as create directories and files, restart monit or supervisor managed services, register with Service Discovery etc.
+* We created a publish-builds jenkins job, and make it the last step for most our service jenkins builds 
 
-As you can see in the next [Make your service application deployable](), 
-
-## Make your service application deployable
+## Make application deployable
 
 #### Add Deploy Scripts
 Teletraan can deploy services written in any programming language, as long as any of the following deploy scripts packaged into your service build artifacts:
@@ -89,34 +89,7 @@ Deploy Agent can be run either in a long-running daemon mode or a command mode, 
 ```
 * * * * * /mnt/deployd_venv/bin/deploy-agent -f /etc/deployagent.conf >/var/log/deployd/deploy-start.log 2>&1
 ```
-
-#### Customize Deploy Agent
-
-Deploy Agent uses config file to customize. A sample config file could be found at [here](https://github.com/pinterest/teletraan/blob/master/deploy-agent/deployd/conf/agent.conf). In particular the following directives are worth to reiterate:
-* deploy_agent_dir  
-This is the directory Deploy Agent put its important deploy status files. In particular:
-  * env_status
-  * host_info
-  * builds_dir  
-This is where Deploy Agent stores every build artifacts and staging area. It will keep up to [num_builds_to_retain]() builds. More importantly, it will maintain a symbolic link /mnt/<ENV_NAME> points to the latest build. As you might have guessed, rollback to the version still on the host will simply switch the symbolic link to point to the older build bypassing the DOWNLOADING and STAGING steps.
-* log_directory  
-This is where Deploy Agent keeps all its logs. Particularly, _deploy-agent.log_ is the Deploy Agent's own log, and _<ENV_NAME>.log_ is the log of executing service Deploy Scripts.
-* target_default_dir  
-This is where Deploy Agent stores every installed builds.
-* teletraan_service_url  
-The URL to connect to backend deploy-service
-* min_running_time  
-This is the frequency when Deploy Agent talks to server every X seconds. Default is 60 seconds.
-* max_sleep_interval  
-The maximum number of seconds to sleep before proceeding to the next Deploy step. Default is 60 seconds.
-* user_role  
-This is the user name to execute the Deploy Agent to give itself correct system permission. Default is the user who executes the Deploy Agent.
-* max_retry  
-The maximum number of times to retry deploy steps. Default is 3 times.
-* num_builds_to_retain  
-The number of packages to retain under the <builds_dir> directory. Default is 2 builds.
-* max_tail_bytes  
-The maximum number of bytes to store the script error message. Default is 10240 bytes.
+You can customize Deploy Agent with a config file. A sample config file could be found at [here](https://github.com/pinterest/teletraan/blob/master/deploy-agent/deployd/conf/agent.conf).
 
 ## Provide Host Info File (optional)
 
