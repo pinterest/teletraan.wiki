@@ -4,7 +4,7 @@
 ### Quick Start
 - [Quickstart guide](https://github.com/pinterest/teletraan/wiki/Quickstart-Guide)
 
-### Integrate with Teletraan
+### Integration
 - [Integrate Teletraan with existing release workflow](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan)
 
 ### Set up development environment
