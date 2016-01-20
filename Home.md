@@ -11,6 +11,7 @@
 - [Installation instructions for developers](https://github.com/pinterest/teletraan/wiki/Installation-for-developers)
 
 ### Roadmap
+- [Roadmap](https://github.com/pinterest/teletraan/wiki/Roadmap)
 
 ### Using Teletraan
 * [Creating a new environment](https://github.com/pinterest/teletraan/wiki/Creating-a-new-environment)
