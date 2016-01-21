@@ -1,21 +1,21 @@
 To plugin Teletraan into your existing release workflow, you would need to
-* [Run Teletraan Services and DeployBoard in Production](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-teletraan-services-and-deployboard-in-production)
-* [Make application deployable](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-teletraan-services-and-deployboard-in-production)
-* [Run Deploy Agent](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-teletraan-services-and-deployboard-in-production)
-* [Provide host_info](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-teletraan-services-and-deployboard-in-production)
-* [Publish builds](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan/_edit#run-teletraan-services-and-deployboard-in-production)
+* [Run Teletraan Services and DeployBoard in Production](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan#run-teletraan-services-and-deployboard-in-production)
+* [Make application deployable](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan#make-application-deployable)
+* [Run Deploy Agent](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan#run-deploy-agents)
+* [Provide host_info](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan#provide-host-info-file-optional)
+* [Publish builds](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan#publish-builds)
 
 ## Run Teletraan Services and DeployBoard In Production
 
-The [Installation](https://github.com/pinterest/teletraan/wiki/Installation-for-developers) section explains how to setup Teletraan for development. The out-of-box Teletraan service [Start Script](https://github.com/pinterest/teletraan/blob/master/deploy-service/teletraanservice/bin/run_server.sh) & [Config](https://github.com/pinterest/teletraan/blob/master/deploy-service/teletraanservice/bin/server.yaml) and the DeployBoard [Start Script](https://github.com/pinterest/teletraan/blob/master/deploy-board/run.sh) & [manage.py](https://github.com/pinterest/teletraan/blob/master/deploy-board/manage.py) are for development purpose. You are recommended to create new config files and start scripts for production. Refer to the comments in config yaml file and manage.py for more details.
+The [Installation](https://github.com/pinterest/teletraan/wiki/Installation-for-developers) section explains how to setup Teletraan for development. The out-of-box Teletraan service [Start Script](https://github.com/pinterest/teletraan/blob/master/deploy-service/teletraanservice/bin/run_server.sh) & [Config](https://github.com/pinterest/teletraan/blob/master/deploy-service/teletraanservice/bin/server.yaml) and the DeployBoard [Start Script](https://github.com/pinterest/teletraan/blob/master/deploy-board/run.sh) & [manage.py](https://github.com/pinterest/teletraan/blob/master/deploy-board/manage.py) are for development purpose. You are recommended to create new config files and start scripts for production. Refer to the comments in config yaml file and manage.py for details on how to customize these configuration files.
 
-We use Teletraan to deploy Teletraan at Pinterest. Basically we use a Production Teletraan service to deploy Teletraan code changes to an Integration Teletraan cluster. We test the new code and make sure the new Integration Teletraan service works as expected, and then promote the changes to Production Teletraan service, using the Integration Teletraan service. To be able to deploy Teletraan using Teletraan, we made the Teletraan code [Deployable]() by creating a teletraan directory under the Teletraan source tree, and added the production start scripts and configuration files under it. We did the same thing for DeployBoard as well. We also have the following tips we'd like to share:
+We use Teletraan to deploy Teletraan at Pinterest. Basically we use the Production Teletraan service to deploy Teletraan code changes to staging Teletraan clusters. We test the new code and make sure the staging Teletraan service works as expected, and then promote the changes to the Production Teletraan service. To be able to deploy Teletraan using Teletraan, we made the Teletraan code [Deployable](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan#make-application-deployable) by creating a teletraan directory under the Teletraan source tree, and added the production start scripts and configuration files under it. We did the same thing for DeployBoard as well. We also have the following tips we'd like to share:
 
 * We run Teletraan service and Teletraan Agent service in separate clusters
 * We run multiple deployboard process on the same box behind an nginx HTTP server
 * Every host we provisioned has host-info and DeployAgent installed. The DeployAgents are configured to run every min as a cron job
 * We created a python package, deploy-utils, for applications to share for some common routines, such as create directories and files, restart monit or supervisor managed services, register with Service Discovery etc.
-* We created a publish-builds jenkins job, and make it the last step for most our service jenkins builds 
+* We created a downstream publish-builds jenkins job, and make it the last step for most our service jenkins builds 
 
 ## Make application deployable
 
@@ -85,7 +85,7 @@ Any scripts or config files with .tmpl suffix under _teletraan_ directory will b
 
 ## Run Deploy Agents
 
-Deploy Agent can be run either in a long-running daemon mode or a command mode, which will exit for each run. It is up to you to decide which way to use to best fit your infrastructure. At Pinterest we use cronjob to run it every minute:
+Deploy Agent is released as a pip package and can be installed by "pip install deploy-agent". Deploy Agent can be run either in a long-running daemon mode or a command mode, which will exit for each run. It is up to you to decide which way to use to best fit your infrastructure. At Pinterest every machine created with a deploy-agent cronjob entry to run every minute:
 ```
 * * * * * /mnt/deployd_venv/bin/deploy-agent -f /etc/deployagent.conf >/var/log/deployd/deploy-start.log 2>&1
 ```
@@ -93,7 +93,7 @@ You can customize Deploy Agent with a config file. A sample config file could be
 
 ## Provide Host Info File (optional)
 
-Deploy Agent prefers to run with a host_info file on host. Without host_info file, Deploy Agent will still be able to communicate with Teletraan server. But in this case, Deploy Agent will only provide server its hostname. One can certainly associate individual host with a particular Deploy Environment, but the real power of Teletraan comes when associating a cluster of, or a group of, hosts with a particular environment. Whenever new hosts are provisioned to be part of certain group, Teletraan will make sure these new hosts running on the same version of code as the rest of the existing members in that group. See [Capacity Config](https://github.com/pinterest/teletraan/wiki/Capacity-config) for more details on how to associate hosts and groups with certain deploy environment.   
+Deploy Agent prefers to run with a host_info file on host. Without host_info file, Deploy Agent will still be able to communicate with Teletraan server. But in this case, Deploy Agent will only provide Teletraan server with its hostname. One can certainly associate individual host name with a particular Deploy Environment as target host to deploy to, but the real power of Teletraan comes when associating a cluster of, or a group of, hosts with a particular environment. Whenever new hosts are provisioned to be part of certain group, Teletraan will make sure these new hosts running on the same version of code as the rest of the existing members in that group. See [Capacity Config](https://github.com/pinterest/teletraan/wiki/Capacity-config) for more details on how to associate hosts and groups with certain deploy environment.   
 
 We could make Teletraan itself to have the ability managing group membership, but we decided to have the host provisioning process to provide a host_info file on each host instead. Not only we think this is something the provisioning process should provide or should easily provide (Puppet group?), but also it simplifies Teletraan. That said, we are open to any future support of managing group membership directly through Teletraan, either through Teletraan server side tagging, or other means.
 
