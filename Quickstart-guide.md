@@ -90,12 +90,12 @@ Now that we have Teletraan up and running, we need to configure it.
 - **Publish the quickstart build**: publish our local quickstart build to Teletraan. You publish builds to Teletraan with a POST request containing a build object. Our quickstart script publishes our example quickstart build for you:
   ```
   $ cd deploy-sentinel
-  $ make quickstart
+  $ make publish
   ```
 
 - **Deploy the quickstart build**: Let's deploy! 
 
-1) Visit you deploy-sentinel environment page [http://127.0.0.1:8888/env/deploy-sentinel/](http://127.0.0.1:8888/env/deploy-sentinel/).
+1) Visit you deploy-sentinel environment page [http://localhost:8888/env/deploy-sentinel/](http://localhost:8888/env/deploy-sentinel/).
 
 2) You will notice a new build is available under the 'Builds to Deploy' tab on the left. Click this new build you published and then click 'Deploy It'. Alternatively you can click 'Create Deploy', select your build from the list, and then click the revealed 'Deploy It' button. Accept the deploy confirmation modal. 
 
