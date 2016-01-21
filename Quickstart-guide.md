@@ -99,7 +99,7 @@ Now that we have Teletraan up and running, we need to configure it.
 
 2) You will notice a new build is available under the 'Builds to Deploy' tab on the left. Click this new build you published and then click 'Deploy It'. Alternatively you can click 'Create Deploy', select your build from the list, and then click the revealed 'Deploy It' button. Accept the deploy confirmation modal. 
 
-- **Run deploy agent**: Your build is ready to deploy! But nothing will happen unless Deploy Agent is running. 
+- **Run deploy agent**: Your build is ready to deploy! But nothing will happen unless Deploy Agent is running. While in your venv:
 ```
 (agent_venv)$ deploy-agent
 ```
