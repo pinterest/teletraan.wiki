@@ -37,7 +37,10 @@ Setup your database schema:
   $ cd $TELETRAAN_ROOT/deploy-service
   $ mvn clean package -DskipTests
 ```
-
+For typical development cycle, you want to run unit test by "mvn clean package". Notice that we use embedded mysql in the unit tests. Sometimes the embedded mysql will not shutdown properly, and make the build/test stuck. Clean up the database file usually resolve the issue:
+```
+rm -fr /private/tmp/deploy-unit-test/
+```
 - **Run Teletraan server**:
 ```
  $ cd $TELETRAAN_ROOT/deploy-service
