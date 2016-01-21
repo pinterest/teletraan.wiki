@@ -76,7 +76,7 @@ echo "Completed Teletraan installation. Access http://localhost:8888 to try it o
 ----------------------------------------------
 ### Run Demo
 
-Now that we have Teletraan up and running, we need to configure it. 
+Now that we have Teletraan up and running from the Vagrant or manual setup instructions above, we need to configure it. 
 
 1) Visit your now locally running Teletraan page: [http://localhost:8888/](http://localhost:8888/).
 
