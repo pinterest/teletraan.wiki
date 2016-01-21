@@ -32,10 +32,11 @@ DEPLOY_SENTINEL_VERSION=a5a1657
 AGENT_VERSION=1.1.9
 
 cd ~
-mkdir teletraan-demo
+mkdir -p teletraan-demo
 
 cd ~/teletraan-demo
-mkdir deploy-service
+mkdir -p deploy-service
+rm -fr /tmp/teletraan/db
 curl -L https://github.com/pinterest/teletraan/releases/download/${RELEASE_VERSION}/teletraan-service-${DEPLOY_SERVICE_VERSION}.tar.gz | tar zxf - -C deploy-service
 echo "Teletraan server downloaded"
 sed -i '' 's/type: mysql/#type: mysql/' ./deploy-service/bin/server.yaml
@@ -53,23 +54,28 @@ echo "Teletraan server is running"
 cd ~/teletraan-demo
 virtualenv ./venv
 source ./venv/bin/activate
-mkdir deploy-board
+mkdir -p deploy-board
 curl -L https://github.com/pinterest/teletraan/releases/download/${RELEASE_VERSION}/deploy-board-${DEPLOY_BOARD_VERSION}.tar.gz | tar zxf - -C deploy-board --strip-components=1
 echo "Deploy board downloaded"
 cd deploy-board
 pip install -r requirements.txt
-mkdir /tmp/deploy_board
+mkdir -p /tmp/deploy_board
 ./run.sh >& /tmp/deploy_board/access.log &
 echo "Deploy board is running"
 
 cd ~/teletraan-demo
+mkdir -p deploy-sentinel
 curl -L https://github.com/pinterest/teletraan/releases/download/${RELEASE_VERSION}/deploy-sentinel-${DEPLOY_SENTINEL_VERSION}.tar.gz | tar zxf - -C deploy-sentinel --strip-components=1
+cd ~/teletraan-demo/deploy-sentinel
+tar -cf ./quickstart-build.tar.gz mysite
 echo "Deploy sentinel downloaded"
 
 cd ~/teletraan-demo
-curl -L https://github.com/pinterest/teletraan/releases/download/${RELEASE_VERSION}/deploy-agent-${AGENT_VERSION}.zip
+mkdir -p deploy-agent
+curl -L https://github.com/pinterest/teletraan/releases/download/${RELEASE_VERSION}/deploy-agent-${AGENT_VERSION}.zip > ./deploy-agent/deploy-agent-${AGENT_VERSION}.zip
 echo "Deploy agent downloaded"
-pip install deploy-agent==${AGENT_VERSION} --find-links=file:///home/vagrant/teletraan-demo/deploy-agent-${AGENT_VERSION}.zip
+CURRENT_PATH=${PWD}
+pip install deploy-agent==${AGENT_VERSION} --find-links=file://${CURRENT_PATH}/deploy-agent/deploy-agent-${AGENT_VERSION}.zip
 
 echo "Completed Teletraan installation. Access http://localhost:8888 to try it out!"
 ```
