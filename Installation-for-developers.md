@@ -9,17 +9,18 @@ This is the installation guide for setting up Teletraan for development. The gui
   ```
   $ git clone https://github.com/pinterest/teletraan.git
   ```
+We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
 
 ### (Optional) Setup everything in Vagrant
 
 If you prefer to use Vagrant, 
   ```
-  $ cd vagrant
+  $ cd $TELETRAAN_ROOT/vagrant
   $ vagrant up
   ```
-You can stop here if you choose to run in Vagrant host.
+You can stop here if you choose to run in Vagrant host. Both the Teletraan service and DeployBoard will be installed and brought up running automatically.
 
-### Teletraan server
+### Install and run Teletraan service
 
 - **Install [Java 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html), [Maven](https://maven.apache.org/download.cgi) and [mySQL](https://dev.mysql.com/usingmysql/get_started.html)**
 
@@ -34,7 +35,7 @@ Setup your database schema:
 - **Compile the Teletraan server code**:
 ```
   $ cd $TELETRAAN_ROOT/deploy-service
-  $ mvn clean package
+  $ mvn clean package -DskipTests
 ```
 
 - **Run Teletraan server**:
@@ -42,9 +43,9 @@ Setup your database schema:
  $ cd $TELETRAAN_ROOT/deploy-service
  $ ./teletraanservice/bin/run_server.sh
 ```
-asdfdsafsadffdsfasdfsdafdsfds
+We do not recommend to run this script in production. See [Integrate with Teletraan](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan) for more details on running Teletraan in production.
 
-### Deploy Board
+### Install and run Deploy Board
 
 - **Install Python 2.7 and [set up virtualenv](http://docs.python-guide.org/en/latest/dev/virtualenvs/)**
 
@@ -58,10 +59,10 @@ asdfdsafsadffdsfasdfsdafdsfds
 
 - **Run Deploy Board**:
 ```
- (venv)$ cd $TELETRAAN_ROOT/deploy-board
- (venv)$ ./run.sh
+ (deploy_venv)$ cd $TELETRAAN_ROOT/deploy-board
+ (deploy_venv)$ ./run.sh
 ```
-asdfdasfdsafdsfdsafs
+We do not recommend to run this script in production. See [Integrate with Teletraan](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan) for more details on running Teletraan in production.
 
 - With Teletraan server and Deploy Board running, you can now checkout the Teletraan UI [at the default local address](http://127.0.0.1:8888/).
 
@@ -72,5 +73,4 @@ asdfdasfdsafdsfdsafs
   (agent_venv)$ python setup.py build --force
   (agent_venv)$ python setup.py install --force
 ```
-sdfdsdsfsdfdsafdsafdafdsfd
-asfdsaf
+This instruction is used only for development purpose. To install and run deploy agents on each of your production machines, see [Integrate with Teletraan](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan) for more details
