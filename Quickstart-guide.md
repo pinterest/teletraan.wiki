@@ -101,7 +101,7 @@ Now that we have Teletraan up and running, we need to configure it.
 
 - **Run deploy agent**: Your build is ready to deploy! But nothing will happen unless Deploy Agent is running. While in your venv:
 ```
- $ cd ~/teletraan-demo/
+ $ cd ~/teletraan-demo
  $ source venv/bin/activate
  (agent_venv)$ deploy-agent
 ```
