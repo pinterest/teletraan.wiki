@@ -73,7 +73,7 @@ pip install deploy-agent==${AGENT_VERSION} --find-links=file:///home/vagrant/tel
 
 echo "Completed Teletraan installation. Access http://localhost:8888 to try it out!"
 ```
-
+----------------------------------------------
 ### Run Demo
 
 Now that we have Teletraan up and running, we need to configure it. 
