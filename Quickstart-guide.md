@@ -12,9 +12,9 @@ Teletraan is currently supported on Mac OS X and Linux.
 
 ### Manual Option
 
-- [Set up virtualenv on your machine](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
-
 - **Install Python 2.7, Java 8**
+
+- [Set up virtualenv on your machine](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
 
 - **Download and run [quickstart.sh](dfdfdgfdgg)**
 
