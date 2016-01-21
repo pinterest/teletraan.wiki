@@ -101,7 +101,9 @@ Now that we have Teletraan up and running, we need to configure it.
 
 - **Run deploy agent**: Your build is ready to deploy! But nothing will happen unless Deploy Agent is running. While in your venv:
 ```
-(agent_venv)$ deploy-agent
+ $ cd ~/teletraan-demo/
+ $ source venv/bin/activate
+ (agent_venv)$ deploy-agent
 ```
 Returning to your web browser, you can now see the progress of your deploy! The page will refresh automatically every so often (default is 30 seconds). Deploy agent will untar the build in the /tmp/deploy-sentinel directory and run all the deploy scripts found there. The quickstart build contains the default django mysite code. In our example, the POST-RESTART script executes the command to run it. When you use Teletraan on your own, you can set these deploy scripts to execute anything you would like.   
 
