@@ -82,7 +82,7 @@ Now that we have Teletraan up and running, we need to configure it.
 
 2) [Create a new environment](https://github.com/pinterest/teletraan/wiki/Creating-a-new-environment) setting the Env name to 'deploy-sentinel' and the Stage name to 'canary'.
 
-3) Click the 'Configure' button in the left action menu. Then click the 'Capacity' button.
+3) Click the 'Capacity' button.
 
 4) Here we can let Teletraan know some host information. Hosts deployed to by Teletraan require a 'host-info' file with this identifying data. For our quickstart build we are using a group we named 'deploy-sentinel'. Fill in 'deploy-sentinel' in the group field and click the 'Save' button.
 ![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/QuickstartCapacity.png)
