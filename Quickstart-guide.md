@@ -125,4 +125,7 @@ You can follow along in the deploy-agent log to see it execute the contents of e
 
 - **To stop Teletraan server and Deployboard**:
 ```
+    $ cd ~/teletraan-demo
+    $ ./deploy-service/bin/run.sh stop
+    $ ./deploy-board/run.sh stop
 ```
