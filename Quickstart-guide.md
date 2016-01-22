@@ -101,8 +101,9 @@ Now that we have Teletraan up and running from the Vagrant or manual setup instr
 - **Publish the quickstart build**: publish our local quickstart build to Teletraan. You publish builds to Teletraan with a POST request containing a build object. Our quickstart script publishes our example quickstart build for you:
   ```
   $ cd ~/teletraan-demo
-  $ cd deploy-sentinel
-  $ make publish
+  $ source venv/bin/activate
+  (venv)$ cd deploy-sentinel
+  (venv)$ make publish
   ```
 
 - **Deploy the quickstart build**: Let's deploy! 
@@ -113,8 +114,6 @@ Now that we have Teletraan up and running from the Vagrant or manual setup instr
 
 - **Run deploy agent**: Your build is ready to deploy! But nothing will happen unless Deploy Agent is running. While in your venv:
 ```
- $ cd ~/teletraan-demo
- $ source venv/bin/activate
  (venv)$ deploy-agent
 ```
 Returning to your web browser, you can now see the progress of your deploy! The page will refresh automatically every so often (default is 30 seconds). Deploy agent will untar the build in the /tmp/deploy-sentinel directory and run all the deploy scripts found there. The quickstart build contains the default django mysite code. In our example, the POST-RESTART script executes the command to run it. When you use Teletraan on your own, you can set these deploy scripts to execute anything you would like.   
