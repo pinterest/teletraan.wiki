@@ -10,6 +10,7 @@ Teletraan is currently supported on Mac OS X and Linux.
     $ vagrant up
     $ vagrant ssh
     $ cd ~/teletraan-demo
+    $ source venv/bin/activate
 ```
 And then jump to [Run Demo](https://github.com/pinterest/teletraan/wiki/Quickstart-Guide#run-demo) section.
 
