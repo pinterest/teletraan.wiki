@@ -25,11 +25,11 @@ Teletraan is currently supported on Mac OS X and Linux.
 
 echo "Download and running Teletraan services..."
 
-RELEASE_VERSION=v1.0.0
-DEPLOY_SERVICE_VERSION=a5a1657
-DEPLOY_BOARD_VERSION=a5a1657
-DEPLOY_SENTINEL_VERSION=a5a1657
-AGENT_VERSION=1.1.9
+RELEASE_VERSION=v1.0.1
+DEPLOY_SERVICE_VERSION=fdd68c0
+DEPLOY_BOARD_VERSION=fdd68c0
+DEPLOY_SENTINEL_VERSION=fdd68c0
+AGENT_VERSION=1.2.2
 
 cd ~
 mkdir -p teletraan-demo
