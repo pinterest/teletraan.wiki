@@ -115,7 +115,7 @@ Returning to your web browser, you can now see the progress of your deploy! The 
 
 You can follow along in the deploy-agent log to see it execute the contents of each of the script files:
 ```
-(agent_venv)$ tail -f /tmp/deployd/logs/deploy-agent.log
+(venv)$ tail -f /tmp/deployd/logs/deploy-agent.log
 ```
 
 - **Visit your Teletraan deployed application**: Visit [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
