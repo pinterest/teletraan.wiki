@@ -15,9 +15,7 @@ And then jump to [Run Demo](https://github.com/pinterest/teletraan/wiki/Quicksta
 
 ### Manual Option
 
-- **Install Python 2.7, Java 8**
-
-- [Set up virtualenv on your machine](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
+- **Install Python 2.7, virtualenv, Java 8**
 
 - **Download and run [quickstart.sh](dfdfdgfdgg)**
 
