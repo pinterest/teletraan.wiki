@@ -31,12 +31,16 @@ DEPLOY_BOARD_VERSION=fdd68c0
 DEPLOY_SENTINEL_VERSION=fdd68c0
 AGENT_VERSION=1.2.2
 
+rm -fr ~/teletraan-demo
+rm -fr /tmp/teletraan
+rm -fr /tmp/deployd
+rm -fr /tmp/deploy-board
+
 cd ~
 mkdir -p teletraan-demo
 
 cd ~/teletraan-demo
 mkdir -p deploy-service
-rm -fr /tmp/teletraan/db
 curl -L https://github.com/pinterest/teletraan/releases/download/${RELEASE_VERSION}/teletraan-service-${DEPLOY_SERVICE_VERSION}.tar.gz | tar zxf - -C deploy-service
 echo "Teletraan server downloaded"
 sed -i '' 's/type: mysql/#type: mysql/' ./deploy-service/bin/server.yaml
@@ -67,7 +71,6 @@ cd ~/teletraan-demo
 mkdir -p deploy-sentinel
 curl -L https://github.com/pinterest/teletraan/releases/download/${RELEASE_VERSION}/deploy-sentinel-${DEPLOY_SENTINEL_VERSION}.tar.gz | tar zxf - -C deploy-sentinel --strip-components=1
 cd ~/teletraan-demo/deploy-sentinel
-tar -cf ./quickstart-build.tar.gz mysite
 echo "Deploy sentinel downloaded"
 
 cd ~/teletraan-demo
