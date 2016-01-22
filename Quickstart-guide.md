@@ -101,6 +101,7 @@ Now that we have Teletraan up and running from the Vagrant or manual setup instr
 
 - **Publish the quickstart build**: publish our local quickstart build to Teletraan. You publish builds to Teletraan with a POST request containing a build object. Our quickstart script publishes our example quickstart build for you:
   ```
+  $ cd ~/teletraan-demo
   $ cd deploy-sentinel
   $ make publish
   ```
