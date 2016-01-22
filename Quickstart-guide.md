@@ -2,13 +2,16 @@
 Teletraan is currently supported on Mac OS X and Linux.
 
 ### Vagrant Option
-[If you have Vagrant installed](http://www.vagrantup.com/downloads), you can install and run Teletraan quickstart using vagrant. Depending on your system, it may ask for your computer admin password to install virtualbox related dependencies:
+[If you have Vagrant installed](http://www.vagrantup.com/downloads), you can install and run Teletraan quickstart using vagrant. Depending on your system, it may ask for your computer admin password to install virtualbox related dependencies. Once you have vagrant installed, run the following commands:
 
 ```
     $ git clone https://github.com/pinterest/teletraan.git
     $ cd teletraan/deploy-sentinel
     $ vagrant up
+    $ vagrant ssh
+    $ cd ~/teletraan-demo
 ```
+And then jump to [Run Demo](https://github.com/pinterest/teletraan/wiki/Quickstart-Guide#run-demo) section.
 
 ### Manual Option
 
