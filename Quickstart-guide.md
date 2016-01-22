@@ -48,7 +48,7 @@ sed -i '' 's/pool: 10:50:20:5/#pool: 10:50:20:5/' ./deploy-service/bin/server.ya
 sed -i '' 's/#type: embedded/type: embedded/' ./deploy-service/bin/server.yaml
 sed -i '' 's/#workDir: \/tmp\/teletraan\/db/workDir: \/tmp\/teletraan\/db/' ./deploy-service/bin/server.yaml
 echo "Edited server.yaml to user embedded database"
-./deploy-service/bin/run_server.sh &
+./deploy-service/bin/run.sh start
 echo "Teletraan server is running"
 
 cd ~/teletraan-demo
@@ -60,7 +60,7 @@ echo "Deploy board downloaded"
 cd deploy-board
 pip install -r requirements.txt
 mkdir -p /tmp/deploy_board
-./run.sh >& /tmp/deploy_board/access.log &
+./run.sh start
 echo "Deploy board is running"
 
 cd ~/teletraan-demo
@@ -119,3 +119,7 @@ You can follow along in the deploy-agent log to see it execute the contents of e
 ```
 
 - **Visit your Teletraan deployed application**: Visit [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+
+- **To stop Teletraan server and Deployboard**:
+```
+```
