@@ -18,7 +18,7 @@ And then jump to [Run Demo](https://github.com/pinterest/teletraan/wiki/Quicksta
 
 - **Install Python 2.7, virtualenv, Java 8**
 
-- **Download and run [quickstart.sh](dfdfdgfdgg)**
+- **Run this quickstart.sh script:
 
 ```
 #!/bin/bash -ex
