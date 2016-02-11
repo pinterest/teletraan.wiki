@@ -37,7 +37,7 @@ Now that we have Teletraan up and running from the Vagrant or manual setup instr
 4) Here we can let Teletraan know some host information. Hosts deployed to by Teletraan require a 'host-info' file with this identifying data. For our quickstart build we are using a group we named 'deploy-sentinel'. Fill in 'deploy-sentinel' in the group field and click the 'Save' button.
 ![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/QuickstartCapacity.png)
 
-- **Publish the quickstart build**: At this point, we have nothing to deploy yet. We will build a sample application and publish the build result to Teletraan, so we can deploy it. The following commands will build and publish our example application build:
+- **Publish the quickstart build**: At this point, we have nothing to deploy yet. We will build a sample application and publish the build result to Teletraan, so we can deploy it:
   ```
   $ cd ~/teletraan-demo
   $ source venv/bin/activate
