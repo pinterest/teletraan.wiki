@@ -1,6 +1,6 @@
 ### Support Container based deployment
-* Support Apache Mesos, basically allow Teletraan service to work as a Mesos Framework
-* Add support to Deploy Agent to integrate with Mesos agent to run Deploy Scripts
+* Support Apache Mesos
+* Support AWS ECS
 
 ### Open source deploy-utils
-* Share some commonly used Configuration Management python scripts
+* Deploy-utils is a collection of python scripts help Deploy Scripts performing common Configuration tasks, such as interact with monit/supervisor/upstart, templatize config files, maintain cron jobs etc.
