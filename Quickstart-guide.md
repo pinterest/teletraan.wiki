@@ -16,7 +16,7 @@ And then jump to [Run Demo](https://github.com/pinterest/teletraan/wiki/Quicksta
 
 - **Install Python 2.7, virtualenv, Java 8**
 
-- **Run this quickstart.sh script**: should take a few minutes to complete installation
+- **Run the demo_run.sh script**: should take a few minutes to complete installation
 
 ```
     $ curl -O https://raw.githubusercontent.com/pinterest/teletraan/master/deploy-sentinel/demo_run.sh
