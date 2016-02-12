@@ -2,12 +2,14 @@
 
 1) Through generated .md files in the [docs/api directory](https://github.com/pinterest/teletraan/tree/master/docs/api).
 
-2) Through Swagger-UI with deploy-board and deploy-service running: 
+2) Through Swagger-UI with deploy-board and deploy-service running, you will need to specify your teletraan server url with /swagger.json appended: 
 
 [http://your-deploy-board-url/api-docs](http://localhost:8888/api-docs)
 
 ![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/TeletraanSwaggerUI.png)
 
+
+Note: If you have authentication and/or authorization enabled you will need to provide your token as well.
 
 
 ### Generating new markdown documentation
