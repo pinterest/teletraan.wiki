@@ -58,7 +58,7 @@ then
 fi
 ...
 ```
-All services deployed at Pinterest have at least canary stage, which really is just one or two hosts borrowed from prod hosts. We found it being very effective to discover issues in the new code.
+All services deployed at Pinterest have at least canary stage, which really is just one or two hosts borrowed from prod hosts. We found it being very effective to discover issues in new code changes. See [Setting up Capacity Config](https://github.com/pinterest/teletraan/wiki/Setting-up-capacity-configs) for details of how to setup canary stage.
 
 ![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/DeployPipeline.png)
 
