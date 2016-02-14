@@ -29,7 +29,7 @@ An environment is an abstract concept corresponding to a service that will be de
 
 * **Stage**
 
-An environment stage contains one currently active deploy, all the past deploys and deploy related configs (Success Threshold, Max Concurrent Deploy Hosts, Build Name, Capacity, Auto Deploy), and more. It is recommended to create as many stages as needed. Teletraan makes it very easy to create a new stage. At Pinterest, services usually have beta, canary and prod stages.
+An environment stage contains one currently active deploy, all the past deploys and deploy related configs (Success Threshold, Max Concurrent Deploy Hosts, Build Name, Capacity, Auto Deploy). It is recommended to create as many stages as needed. Teletraan makes it very easy to create a new stage. At Pinterest, services usually have beta, canary and prod stages.
 
 * **Deploy**
 
@@ -41,8 +41,11 @@ A build represents a particular code change and build artifact. It has an url wh
 
 * **Build Name**
 
-Build also contains Build Name. It it very important to match the Build Name in Environment Stage configuration for builds to show up in that stage. See [Publishing a build](https://github.com/pinterest/teletraan/wiki/Publishing-a-build) and [Creating a new environment](https://github.com/pinterest/teletraan/wiki/Creating-a-new-environment) for more details.
+Build also contains Build Name. It is very important to match the Build Name in Environment Stage configuration for builds to show up in that stage. See [Publishing a build](https://github.com/pinterest/teletraan/wiki/Publishing-a-build) and [Creating a new environment](https://github.com/pinterest/teletraan/wiki/Creating-a-new-environment) for more details.
 
 * **Capacity**
 
 Capacity represents the hosts to deploy, or deploy targets. Capacity could be a collection of individual hosts or groups. See [Setting up capacity configs](https://github.com/pinterest/teletraan/wiki/Setting-up-capacity-configs) for more details.
+
+### Typical Deploy Pipeline
+![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/DeployPipeline.png)
