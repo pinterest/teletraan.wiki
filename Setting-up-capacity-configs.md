@@ -12,7 +12,7 @@ Where should we deploy to, or what is the deploy targets? The 'Capacity' section
   * *host-1* is defined in *myenv/canary* capacity section
   * *group-1* is defined in *myenv/prod* capacity section
 
-If we deploy *build-1* to *myenv/canary* and then deploy *build-2* to *myenv/prod*, *myenv/canary* will still run on *build-1*. In this case, *host-1* will NOT install *build-2* even though it belongs to *group-1*.
+If we deploy *build-1* to *myenv/canary* and then deploy *build-2* to *myenv/prod*, *myenv/canary* will still run on *build-1*. In this case, *host-1* will NOT install *build-2* even though it belongs to *group-1*. This is exactly how we set up canary stage at Pinterest - we simply borrow one of two hosts from production group, and set these hosts specifically in canary stage capacity section.
  
 * It is very important that the host names and/or group names used in Capacity Config must match what is defined in the host-info file on your hosts.
 ```
