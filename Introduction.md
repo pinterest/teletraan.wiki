@@ -17,7 +17,7 @@ The RESTful service that interacts with Deploy Agents. Every Deploy Agent querie
 This is a collection of java processes to handle Teletraan async jobs, such as keeping auto deploy schedules, cleaning up obsoleted hosts, etc.. Teletraan Workers can be configured to run along with Teletraan service in the same process.
 
 ### Deploy Agent
-Deploy agent is a simple Python script running on every host. It pulls deploy instructions from Teletraan server periodically, performs the actual deploy by executing Deploy Scripts, saves the status locally and reports back to server. Deploy Agent is designed to follow Teletraan server's instructions at every step of the way. Not only this makes the agent's logic simple and its code stable, but also it gives Teletraan server more control over the agent's behaviors. See [Run Deploy Agent](https://github.com/pinterest/teletraan/wiki/Deploy-Agent) for how to setup Deploy Agents in production.
+Deploy agent is a simple Python script running on every host. It pulls deploy instructions from Teletraan server periodically, performs the actual deploy by executing Deploy Scripts, saves the status locally and reports back to server. Deploy Agent is designed to follow Teletraan server's instructions at every step of the way. Not only this makes the agent's logic simple and its code stable, but also it gives Teletraan server more control over the agent's behaviors. See [Run Deploy Agent](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan#run-deploy-agents) for how to setup Deploy Agents in production.
 
 ### Deploy Board
 Deploy Board is the web UI of Teletraan. See the step-by-step [instructions](https://github.com/pinterest/teletraan/wiki#using-teletraan) for how to use Deploy Board UI.
@@ -61,3 +61,7 @@ fi
 All services deployed at Pinterest have at least canary stage, which really is just one or two hosts borrowed from prod hosts. We found it being very effective to discover issues in the new code.
 
 ![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/DeployPipeline.png)
+
+### Deploy State Change Machine
+
+![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/DeployStateMachine.png)
