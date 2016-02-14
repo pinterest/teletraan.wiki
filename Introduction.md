@@ -48,7 +48,7 @@ Build also contains Build Name. It is very important to match the Build Name in 
 Capacity represents the hosts to deploy, or deploy targets. Capacity could be a collection of individual hosts or groups. See [Setting up capacity configs](https://github.com/pinterest/teletraan/wiki/Setting-up-capacity-configs) for more details.
 
 ### Typical Deploy Pipeline
-We recommend to deploy new code changes to pre-production stages first, such as beta or canary. You could hook up tests using [pre/post webhooks]() to qualify the new code changes. Alternatively, you can also invoke your tests in your deploy scripts, for example:
+We recommend to deploy new code changes to pre-production stages first, such as beta or canary. You could hook up tests using [pre/post webhooks](https://github.com/pinterest/teletraan/wiki/Setting-up-webhooks) to qualify the new code changes. Alternatively, you can also invoke your tests in your deploy scripts, for example:
 ```
 >cat teletraan/POST_RESTART
 ...
@@ -63,5 +63,6 @@ All services deployed at Pinterest have at least canary stage, which really is j
 ![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/DeployPipeline.png)
 
 ### Deploy State Change Machine
-
+The following state machine diagram describes how the Deploy State changes:
+ 
 ![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/DeployStateMachine.png)
