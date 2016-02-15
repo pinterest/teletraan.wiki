@@ -45,7 +45,7 @@ teletraan/POST_RESTART
 
 * It is important to know that during deploy, deploy agent executes the PRE_DOWNLOAD and POST_DOWNLOAD scripts from the current serving build, and will execute the PRE_RESTART, RESTARTING and POST_RESTART scripts from the newer version of build (to be deployed). Since the very first deploy does not have "current serving build", so no PRE_DOWNLOAD and POST_DOWNLOAD will be executed. It is also important to know during rollback, the current PRE_DOWNLOAD and POST_DOWNLOAD are used, and the previous version of PRE_RESTART, RESTARTING and POST_RESTART will then be used.
 
-* Sometimes the same artifact could be used to run different services with different configurations. In this case, create different directories under the top-level _teletraan_ with the deploy environment names, and put the corresponding deploy scripts under the proper environment directories separately. For example:
+* Sometimes the same build artifact could be used to run different services based on different configurations. In this case, create different directories under the top-level _teletraan_ with the deploy environment names, and put the corresponding deploy scripts under the proper environment directories separately. For example:
 ```
 >tar tvf service-adb87dc.tar.gz
 lib/service.jar
