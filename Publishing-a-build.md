@@ -14,13 +14,12 @@ An example call to publish a build looks like this :
             "publishInfo":"'"$BUILD_URL"'"}' https://teletraan.yourSite.com/v1/builds
 ```
 
-- **name** : the build name for this artifact. This is what you specify in your environments General Config so that it will recognize your published build.
-- **repo** : which repository this code belongs to
-- **branch** : the branch this commit belongs to
-- **commit** : the commit hash
-- **artifactUrl** : the url where the build artifact can be found
-- **commitDate** : date the commit was committed
-- **type** : type of source control manager (GitHub, Phabricator, ect)
-- **publishInfo** :
+- **name** : (required) the build name for this artifact. This is what you specify in your environments General Config so that it will recognize your published build. See [Create new Environment](https://github.com/pinterest/teletraan/wiki/Creating-a-new-environment) for details on configuting BuildName in general config.
+- **artifactUrl** : (required) the url where the build artifact can be downloaded ( mostly by deploy agents)
+- **repo** : (optional) which repository this code belongs to
+- **branch** : (optional) the branch this commit belongs to
+- **commit** : (optional) the full commit SHA
+- **commitDate** : (optional) date the commit was committed, in milliseconds
+- **publishInfo** : (optional) e.g. Jenkins job url
 
-You can also visit the [api docs](https://github.com/pinterest/teletraan/blob/master/docs/api/Builds.md) for more information about the publish build call.
+You can also visit the [api docs](https://github.com/pinterest/teletraan/blob/master/docs/api/Builds.md) for more information about the publish build API.
