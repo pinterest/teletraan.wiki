@@ -35,14 +35,17 @@ After deploy agent restart the service. Usually this is the time to warm up cach
   
 Although being referred as Deploy Scripts, they can be written in any programming language, as long as they are executable. Also, even though we provided some recommendations above regard what each script should do, but you are free to use them to do just about anything you need. Sky is the limit when it comes to these Deploy Scripts. 
   
-It is important that these scripts use the exact same names as above, and they are put under a specific directory _teletraan_ directly. The _teletraan_ directory will have to be top-level directory in the artifact tar ball. For example:
+* It is important that these scripts use the exact same names as above, and they are put under a specific directory _teletraan_ directly. The _teletraan_ directory will have to be top-level directory in the artifact tar ball. For example:
 ```
 >tar tvf servicex-adb87dc.tar.gz
 lib/servicex.jar
 teletraan/RESTARTING
 teletraan/POST_RESTART
 ```
-Sometimes the same artifact could be used to run different services with different configurations. In this case, create different directories under the top-level _teletraan_ with the deploy environment names, and put the corresponding deploy scripts under the proper environment directories separately. For example:
+
+* It is important to know that during deploy, deploy agent executes the PRE_DOWNLOAD and POST_DOWNLOAD scripts from the current serving build, and will execute the PRE_RESTART, RESTARTING and POST_RESTART scripts from the newer version of build (to be deployed). Since the very first deploy does not have "current serving build", so no PRE_DOWNLOAD and POST_DOWNLOAD will be executed. It is also important to know during rollback, the current PRE_DOWNLOAD and POST_DOWNLOAD are used, and the previous version of PRE_RESTART, RESTARTING and POST_RESTART will then be used.
+
+* Sometimes the same artifact could be used to run different services with different configurations. In this case, create different directories under the top-level _teletraan_ with the deploy environment names, and put the corresponding deploy scripts under the proper environment directories separately. For example:
 ```
 >tar tvf service-adb87dc.tar.gz
 lib/service.jar
