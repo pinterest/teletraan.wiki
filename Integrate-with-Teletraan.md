@@ -93,6 +93,8 @@ Deploy Agent is released as a pip package and can be installed by "pip install d
 ```
 * * * * * /mnt/deployd_venv/bin/deploy-agent -f /etc/deployagent.conf >/var/log/deployd/deploy-start.log 2>&1
 ```
+
+### Customize Deploy Agent
 You can customize Deploy Agent with a config file. A sample config file could be found at [here](https://github.com/pinterest/teletraan/blob/master/deploy-agent/deployd/conf/agent.conf).
 
 ## Provide Host Info File (optional)
