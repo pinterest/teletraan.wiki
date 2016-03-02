@@ -30,7 +30,7 @@ Now that we have Teletraan up and running from the Vagrant or manual setup instr
 
 1) Visit your now locally running Teletraan page: [http://localhost:8888/](http://localhost:8888/).
 
-2) [Create a new environment](https://github.com/pinterest/teletraan/wiki/Creating-a-new-environment) setting the Env name to 'deploy-sentinel' and the Stage name to 'canary'.
+2) **[Create a new environment](https://github.com/pinterest/teletraan/wiki/Creating-a-new-environment)** setting the Env name to 'deploy-sentinel' and the Stage name to 'canary'.
 
 3) Click the 'Capacity' button.
 
