@@ -44,7 +44,7 @@ rm -fr /private/tmp/deploy-unit-test/
 - **Run Teletraan server**:
 ```
  $ cd $TELETRAAN_ROOT/deploy-service
- $ ./teletraanservice/bin/run_server.sh start
+ $ ./teletraanservice/bin/run.sh start
 ```
 We do not recommend to run this script in production. See [Integrate with Teletraan](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan) for more details on running Teletraan in production.
 
