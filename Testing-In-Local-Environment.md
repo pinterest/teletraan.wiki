@@ -5,17 +5,19 @@ server. if not provided, it will point to http://localhost:8080
 2. You need to set environment variable TELETRAAN_TEST_TOKEN if backend has the authentication
 enabled.
 
-To pump test data into Teletraan server:
+Pumping up test data:
 ===========================================================
-./run.sh publish_build.py
-./run.sh create_env.py
-./run.sh create_deploy.py
+    ./run.sh publish_build.py
+    ./run.sh create_env.py
+    ./run.sh create_deploy.py
 
+Simulating large number of agents
+===========================================================
 To run agent_simulator, which simulates 100 agents run forever, will install any new deply
 successfully. You will need to create an env on the server, and add a group into env capacity,
 pass this group name when run the simulator
-===========================================================
-./run.sh agent_simulator.py -g YOUR_GROUP_NAME
+
+    ./run.sh agent_simulator.py -g YOUR_GROUP_NAME
 
 If you just want to simulate one specific agent ping, use pinger.py
 ===========================================================
@@ -24,4 +26,4 @@ usage: pinger.py [-h] [-i HOST] [-g GROUP] [-n ENV_NAME] [-s STAGE_NAME]
                  [--error-code ERROR_CODE] [--error-message ERROR_MESSAGE]
                  [--deploy-alias DEPLOY_ALIAS] [--fail-count FAIL_COUNT]
 
-./run.sh pinger.py ...
+    ./run.sh pinger.py ...
