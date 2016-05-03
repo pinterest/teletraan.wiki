@@ -19,7 +19,7 @@ pass this group name when run the simulator
 
     ./run.sh agent_simulator.py -g YOUR_GROUP_NAME
 
-If you just want to simulate one specific agent ping, use pinger.py
+Simulating one specific agent ping
 ===========================================================
 usage: pinger.py [-h] [-i HOST] [-g GROUP] [-n ENV_NAME] [-s STAGE_NAME]
                  [--deploy-stage DEPLOY_STAGE] [--agent-status AGENT_STATUS]
