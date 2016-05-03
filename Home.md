@@ -9,7 +9,6 @@
 
 ### Set up development environment
 - [Installation instructions for developers](https://github.com/pinterest/teletraan/wiki/Installation-for-developers)
-- 
 
 ### Roadmap
 - [Roadmap](https://github.com/pinterest/teletraan/wiki/Roadmap)
