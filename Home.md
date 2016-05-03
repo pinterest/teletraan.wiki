@@ -10,6 +10,8 @@
 ### Set up development environment
 - [Installation instructions for developers](https://github.com/pinterest/teletraan/wiki/Installation-for-developers)
 
+- [Testing In Local Environment](https://github.com/pinterest/teletraan/wiki/Testing-In-Local-Environment)
+
 ### Roadmap
 - [Roadmap](https://github.com/pinterest/teletraan/wiki/Roadmap)
 
