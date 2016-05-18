@@ -5,10 +5,9 @@
 2) Through Swagger-UI with deploy-board and deploy-service running:
 [http://your-deploy-board-url/api-docs](http://localhost:8888/api-docs)
 
-![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/TeletraanSwaggerUI.png)
-
-
 Note: You will need to specify your Teletraan server url at the top with /swagger.json appended. If you have authentication and/or authorization enabled you will need to provide your token as well.
+
+![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/TeletraanSwaggerUI.png)
 
 
 ### Generating new markdown documentation
