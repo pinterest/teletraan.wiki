@@ -1,4 +1,4 @@
-WARNNING: Make sure you have plans to handle hosts and services after environs and stages being deleted. Once they are deleted, the services and hosts will not be managed by Teletraan anymore.
+WARNING: Make sure you have plans to handle hosts and services after environs and stages being deleted. Once they are deleted, the services and hosts will not be managed by Teletraan anymore.
 
 Environs and stages can only be deleted when they have no capacity defined.
 
