@@ -11,14 +11,14 @@ This is the installation guide for setting up Teletraan for development. The gui
   ```
 We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
 
-### (Optional) Setup everything in Vagrant
+### (Optional) Install everything in Vagrant
 
 If you prefer to use Vagrant, 
   ```
   $ cd $TELETRAAN_ROOT/vagrant
   $ vagrant up
   ```
-You can stop here if you choose to run in Vagrant host. Both the Teletraan service and DeployBoard will be installed and brought up running automatically.
+You do not need to install anything after Vagrant up, you will still need to config and start all the services though.
 
 ### Install and run Teletraan service
 
