@@ -18,7 +18,7 @@ If you prefer to use Vagrant,
   $ cd $TELETRAAN_ROOT/vagrant
   $ vagrant up
   ```
-You do not need to install anything after Vagrant up, you will still need to config and start all the services though.
+You do not need to configure mysql and virtualenv after Vagrant up, you will still need to build and start all the services though.
 
 ### Install and run Teletraan service
 
@@ -69,7 +69,7 @@ We do not recommend to run this script in production. See [Integrate with Teletr
 
 - With Teletraan server and Deploy Board running, you can now checkout the Teletraan UI [at the default local address](http://127.0.0.1:8888/).
 
-### Deploy Agent
+### Deploy Agent (optional)
 - **Install Deploy Agent requirements**: Assume your virtualenv is created under $PATH/agent_venv
 ```
   (agent_venv)$ cd $TELETRAAN_ROOT/deploy-agent
