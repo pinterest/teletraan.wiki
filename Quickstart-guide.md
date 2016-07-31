@@ -61,6 +61,7 @@ You can follow along in the deploy-agent log to see it execute the contents of e
 ```
 (venv)$ tail -f /tmp/deployd/logs/deploy-agent.log
 ```
+Teletraan service and deploy board logs can be found under /tmp/teletraan and /tmp/deploy_board respectively.
 
 - **Visit your Teletraan deployed application**: Visit [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
 
