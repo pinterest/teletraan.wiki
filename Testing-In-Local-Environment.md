@@ -17,7 +17,7 @@ To run agent_simulator, which simulates 100 agents run forever, will install any
 successfully. You will need to create an env on the server, and add a group into env capacity,
 pass this group name when run the simulator
 
-    ./run.sh agent_simulator.py -g YOUR_GROUP_NAME
+    ./run.sh agent_simulator.py -g sample-group1
 
 Simulating one specific agent ping
 ===========================================================
