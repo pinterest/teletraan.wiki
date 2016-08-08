@@ -77,3 +77,10 @@ We do not recommend to run this script in production. See [Integrate with Teletr
   (agent_venv)$ python setup.py install --force
 ```
 This instruction is used only for development purpose. To install and run deploy agents on each of your production machines, see [Integrate with Teletraan](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan) for more details
+
+### How to upgrade DB schema
+- **Be sure to backup your DB before schema upgrade** Once you sync up to the latest code, or the specific SHA, simply run tools/mysql/upgrade should be enough.  
+```
+cd tools/mysql
+./upgrade.sh [-H|--host HOST] [-P|--port PORT] [-u|--user USERNAME] [-p|--password PASSWORD] [-d|--database DATABASE]
+```
