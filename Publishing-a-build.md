@@ -20,7 +20,7 @@ An example call to publish a build looks like this :
 - **repo** : (optional) which repository this code belongs to
 - **branch** : (optional) the branch this commit belongs to
 - **commit** : (optional) the full commit SHA
-- **commitDate** : (optional) date the commit was committed, in milliseconds
+- **commitDate** : (optional) date the commit was committed, in milliseconds. It is an integer, and not a string (and can be generated with git show -s --format="%ct000")
 - **publishInfo** : (optional) e.g. Jenkins job url
 
 You can also visit the [api docs](https://github.com/pinterest/teletraan/blob/master/docs/api/Builds.md) for more information about the publish build API.
