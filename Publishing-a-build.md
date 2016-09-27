@@ -14,6 +14,7 @@ An example call to publish a build looks like this :
             "publishInfo":"'"$BUILD_URL"'"}' https://teletraan.yourSite.com/v1/builds
 ```
 
+- **service endpoint** : this is the Teletraan RESTful java service url, e.g. https://teletraan.yourSite.com/v1/builds
 - **name** : (required) the build name for this artifact. This is what you specify in your environments General Config so that it will recognize your published build. See [Create new Environment](https://github.com/pinterest/teletraan/wiki/Creating-a-new-environment) for details on configuting BuildName in general config.
 - **artifactUrl** : (required) the url where the build artifact can be downloaded ( mostly by deploy agents)
 - **repo** : (optional) which repository this code belongs to
