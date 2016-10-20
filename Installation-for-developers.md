@@ -18,7 +18,7 @@ If you prefer to use Vagrant,
   $ cd $TELETRAAN_ROOT/vagrant
   $ vagrant up
   ```
-You do not need to configure mysql and virtualenv after Vagrant up, you will still need to build and start all the services though.
+With Vagrant, you do not need to install java, mysql, python; you do not need to configure mysql, virtualenv or install requirement.txt. All you need is to build and start all the services.
 
 ### Install and run Teletraan service
 
