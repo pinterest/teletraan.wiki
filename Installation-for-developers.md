@@ -20,9 +20,9 @@ to stop it.
 -  Compile Teletraan Server Code.
 ```
   $ cd $TELETRAAN_ROOT/deploy-service
-  $ mvn clean package -DskipTests  ```
- 
--  Run docker-compose
+  $ mvn clean package -DskipTests  
+```
+ - Run docker-compose
   ```
   $ cd $TELETRAAN_ROOT/
   $ docker-compose up
