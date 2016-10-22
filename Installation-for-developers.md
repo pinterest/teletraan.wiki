@@ -26,6 +26,7 @@ Tested with MacOS X El Capitan+Docker for Mac (1.12.1)
   $ cd $TELETRAAN_ROOT/
   $ docker-compose up
   ```
+
 Deploy board can be accessed on http://localhost:8888 
 
 
