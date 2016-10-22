@@ -14,14 +14,14 @@ We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
 ### (Optional) Development with Docker Compose
 Tested with MacOS X El Capitan+Docker for Mac (1.12.1)
 
-1. Clone the Teletraan Repro as above
+### Clone the Teletraan Repro as above
 
-2. Compile Teletraan Server Code.
+### Compile Teletraan Server Code.
 ```
   $ cd $TELETRAAN_ROOT/deploy-service
   $ mvn clean package -DskipTests
 ```
-3. Run docker-compose
+### Run docker-compose
   ```
   $ cd $TELETRAAN_ROOT/
   $ docker-compose up
