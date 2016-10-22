@@ -23,14 +23,14 @@ to stop it.
   $ mvn clean package -DskipTests  
 ```
  - Run docker-compose
-  ```
+```
   $ cd $TELETRAAN_ROOT/
   $ docker-compose up
-  ```
-- Provision database (Only required on first time)
- ```
+```
+ - Provision database (Only required on first time)
+```
  $ docker exec teletraan_mysql /var/teletraan/tools/deploydb.sh
- ```
+```
 
 Deploy board can be accessed on http://localhost:8888 
 
