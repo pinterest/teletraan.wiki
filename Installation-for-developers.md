@@ -31,6 +31,10 @@ to stop it.
 ```
  $ docker exec teletraan_mysql /var/teletraan/tools/deploydb.sh
 ```
+ - Upgrade database (When there is a DB schema change or pull a new version)
+```
+ $ docker exec teletraan_mysql /var/teletraan/tools/upgrade.sh
+```
 
 Deploy board can be accessed on http://localhost:8888 
 
