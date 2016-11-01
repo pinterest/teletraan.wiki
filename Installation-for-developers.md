@@ -13,9 +13,9 @@ We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
 
 ### Develop with Docker Compose
 Tested with MacOS X El Capitan+Docker for Mac (1.12.1). If you have a local MySql installed and running, you need
-to stop it.
+to stop it as the MySQL container will use the same port.
 
-- **Install [Java 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)and [Maven](https://maven.apache.org/download.cgi)**
+- **Install [Java 8] (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) and [Maven](https://maven.apache.org/download.cgi)**
 
 
 -  Clone the Teletraan Repro as above
