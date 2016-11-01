@@ -11,7 +11,7 @@ This is the installation guide for setting up Teletraan for development. The gui
   ```
 We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
 
-### (Optional) Develop with Docker Compose
+### Develop with Docker Compose
 Tested with MacOS X El Capitan+Docker for Mac (1.12.1). If you have a local MySql installed and running, you need
 to stop it.
 
