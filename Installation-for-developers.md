@@ -12,9 +12,11 @@ This is the installation guide for setting up Teletraan for development. The gui
 We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
 
 ### (Optional) Develop with Docker Compose
-Pending with https://github.com/pinterest/teletraan/pull/260
 Tested with MacOS X El Capitan+Docker for Mac (1.12.1). If you have a local MySql installed and running, you need
 to stop it.
+
+- **Install [Java 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html), [Maven](https://maven.apache.org/download.cgi) and [mySQL](https://dev.mysql.com/usingmysql/get_started.html)**
+
 
 -  Clone the Teletraan Repro as above
 
