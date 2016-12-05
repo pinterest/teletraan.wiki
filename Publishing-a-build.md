@@ -17,9 +17,9 @@ An example call to publish a build looks like this :
 - **service endpoint** : this is the Teletraan RESTful java service url, e.g. https://teletraan.yourSite.com/v1/builds
 - **name** : (required) the build name for this artifact. This is what you specify in your environments General Config so that it will recognize your published build. See [Create new Environment](https://github.com/pinterest/teletraan/wiki/Creating-a-new-environment) for details on configuting BuildName in general config.
 - **artifactUrl** : (required) the url where the build artifact can be downloaded ( mostly by deploy agents)
-- **repo** : (optional) which repository this code belongs to
-- **branch** : (optional) the branch this commit belongs to
-- **commit** : (optional) the full commit SHA
+- **repo** : (required) which repository this code belongs to
+- **branch** : (required) the branch this commit belongs to
+- **commit** : (required) the full commit SHA
 - **commitDate** : (optional) date the commit was committed, in milliseconds. It is an integer, and not a string (and can be generated with git show -s --format="%ct000")
 - **publishInfo** : (optional) e.g. Jenkins job url
 
