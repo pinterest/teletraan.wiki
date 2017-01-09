@@ -11,11 +11,13 @@ This is the instructions for setting up Teletraan for development using docker a
  - **Run docker-compose**
 ```
   $ cd $TELETRAAN_ROOT/
+  $ docker-compose build
   $ docker-compose up
 ```
  Alternatively, you could start Teletraan without database. Teletraan will use a file-based embedded database in this case. Notice you do not need to **provision database** and **upgrade database** if you choose to use the embedded database. 
 ```
   $ cd $TELETRAAN_ROOT/
+  $ docker-compose build
   $ export UID && docker-compose -f docker-compose-no-db.yml up
 ```
  - (optional) **Provision database** (Only required on first time)
