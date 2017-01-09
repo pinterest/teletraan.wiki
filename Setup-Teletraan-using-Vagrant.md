@@ -5,7 +5,6 @@ This is the instructions for setting up Teletraan for development in Vagrant env
   $ cd $TELETRAAN_ROOT/vagrant
   $ vagrant up
   ```
-With Vagrant, you do not need to install java, mysql, python; you do not need to configure mysql, virtualenv or install requirement.txt. All you need is to build and start all the services.
 
 - **Log in vagrant box**:
   ```
@@ -33,6 +32,7 @@ We do not recommend to run this script in production. See [Integrate with Teletr
   ```
 We do not recommend to run this script in production. See [Integrate with Teletraan](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan) for more details on running Teletraan in production.
 
+- **Access Teletraan**:
 With Teletraan server and Deploy Board running, you can now checkout the Teletraan UI [at the default local address](http://127.0.0.1:8888/).
 
 - (optional) **Setup and Run Deploy Agent**
