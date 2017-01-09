@@ -8,7 +8,7 @@
 - [Integrate Teletraan with existing release workflow](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan)
 
 ### Set up development environment
-- [Installation instructions for developers](https://github.com/pinterest/teletraan/wiki/Installation-for-developers)
+- [Installation instructions for developers](https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-development-environment)
 
 - [Testing In Local Environment](https://github.com/pinterest/teletraan/wiki/Testing-In-Local-Environment)
 
