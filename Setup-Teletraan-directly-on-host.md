@@ -1,51 +1,4 @@
-This is the instructions guide for setting up Teletraan for development. The guide is modularized into Teletraan server, deploy board, and deploy agent.
-
-### Clone the Teletraan Repo
-
-  ```
-  $ git clone https://github.com/pinterest/teletraan.git
-  ```
-We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
-
-### Develop with Docker Compose
-Tested with MacOS X El Capitan+Docker for Mac (1.12.1). If you have a local MySql installed and running, you need
-to stop it as the MySQL container will use the same port.
-
-- **Install [Java 8] (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) and [Maven](https://maven.apache.org/download.cgi)**
-
-
--  Clone the Teletraan Repro as above
-
--  Compile Teletraan Server Code.
-```
-  $ cd $TELETRAAN_ROOT/deploy-service
-  $ mvn clean package -DskipTests  
-```
- - Run docker-compose
-```
-  $ cd $TELETRAAN_ROOT/
-  $ docker-compose up
-```
- - Provision database (Only required on first time)
-```
- $ docker exec teletraan_mysql /var/teletraan/tools/deploydb.sh
-```
- - Upgrade database (When there is a DB schema change or pull a new version)
-```
- $ docker exec teletraan_mysql /var/teletraan/tools/upgrade.sh
-```
-
-Deploy board can be accessed on http://localhost:8888 
-
-
-### (Optional) Install everything in Vagrant
-
-If you prefer to use Vagrant, 
-  ```
-  $ cd $TELETRAAN_ROOT/vagrant
-  $ vagrant up
-  ```
-With Vagrant, you do not need to install java, mysql, python; you do not need to configure mysql, virtualenv or install requirement.txt. All you need is to build and start all the services.
+This is the instructions for setting up Teletraan directly on host, physical or virtual. We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
 
 ### Install and run Teletraan service
 
@@ -102,12 +55,6 @@ We do not recommend to run this script in production. See [Integrate with Teletr
   (agent_venv)$ cd $TELETRAAN_ROOT/deploy-agent
   (agent_venv)$ python setup.py build --force
   (agent_venv)$ python setup.py install --force
+  (agent_venv)$ deploy-agent -h
 ```
 This instruction is used only for development purpose. To install and run deploy agents on each of your production machines, see [Integrate with Teletraan](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan) for more details
-
-### How to upgrade DB schema
-- **Be sure to backup your DB before schema upgrade** Once you sync up to the latest code, or the specific SHA, simply run tools/mysql/upgrade should be enough.  
-```
-cd tools/mysql
-./upgrade.sh [-H|--host HOST] [-P|--port PORT] [-u|--user USERNAME] [-p|--password PASSWORD] [-d|--database DATABASE]
-```
