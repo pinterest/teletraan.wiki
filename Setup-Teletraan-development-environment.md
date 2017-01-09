@@ -1,6 +1,6 @@
 Teletraan could be run on environment support Java and Python. For development, one could set up Teletraan in Docker, Vagrant, or directly on a physical/virtual host.
 
-### Clone the Teletraan Repo
+### Clone the Teletraan Code
   ```
   $ git clone https://github.com/pinterest/teletraan.git
   ```
