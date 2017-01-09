@@ -22,13 +22,7 @@ We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
   $ cd $TELETRAAN_ROOT/
   $ docker-compose up
 ```
-
- - Run docker-compose
-```
-  $ cd $TELETRAAN_ROOT/
-  $ docker-compose up
-```
- Alternatively, you could also start Teletraan without database. Teletraan will use a file-based embedded database in this case. Notice you do not need to provision and upgrade database if you choose to use the embedded database. 
+ Alternatively, you could start Teletraan without database. Teletraan will use a file-based embedded database in this case. Notice you do not need to provision and upgrade database if you choose to use the embedded database. 
 ```
   $ cd $TELETRAAN_ROOT/
   $ docker-compose -f docker-compose-no-db.yml up
