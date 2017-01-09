@@ -11,11 +11,11 @@ This is the installation guide for setting up Teletraan for development. The gui
   ```
 We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
 
-### Develop with Docker
+### Develop in Docker
 
 https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-using-Docker-and-Docker-compose
 
-### Develop with Vagrant
+### Develop in Vagrant
 
 https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-using-Vagrant
 
