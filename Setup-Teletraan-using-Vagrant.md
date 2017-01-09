@@ -31,7 +31,6 @@ We do not recommend to run this script in production. See [Integrate with Teletr
   $ cd teletraan/deploy-board
   $ ./run.sh start
   ```
-
 We do not recommend to run this script in production. See [Integrate with Teletraan](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan) for more details on running Teletraan in production.
 
 With Teletraan server and Deploy Board running, you can now checkout the Teletraan UI [at the default local address](http://127.0.0.1:8888/).
