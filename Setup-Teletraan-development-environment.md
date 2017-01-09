@@ -9,16 +9,10 @@ We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
 
 ### Setup Teletraan service and Deploy board 
 - [Setup Teletraan in Docker] (https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-using-Docker-and-Docker-compose)
+- [Setup Teletraan in Vagrant] (https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-using-Vagrant)
+- [Setup Teletraan directly on host] (https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-directly-on-host)
 
-## Setup Teletraan in Vagrant
-
-https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-using-Vagrant
-
-## Setup Teletraan directly on host
-
-https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-directly-on-host
-
-### Deploy Agent (optional)
+### Setup deploy Agent (optional)
 - **Install Deploy Agent requirements**: Assume your virtualenv is created under $PATH/agent_venv
 ```
   (agent_venv)$ cd $TELETRAAN_ROOT/deploy-agent
