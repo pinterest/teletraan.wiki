@@ -12,12 +12,12 @@ We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
 - **Install [Java 8] (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) and [Maven](https://maven.apache.org/download.cgi)**
   Java and Maven are used to compile Teletraan server code
 
--  Compile Teletraan Server Code.
+- **Compile Teletraan Server Code**
 ```
   $ cd $TELETRAAN_ROOT/deploy-service
   $ mvn clean package -DskipTests  
 ```
- - Run docker-compose
+ - **Run docker-compose**
 ```
   $ cd $TELETRAAN_ROOT/
   $ docker-compose up
@@ -27,11 +27,11 @@ We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
   $ cd $TELETRAAN_ROOT/
   $ docker-compose -f docker-compose-no-db.yml up
 ```
- - (optional) Provision database (Only required on first time)
+ - (optional) **Provision database** (Only required on first time)
 ```
  $ docker exec teletraan_mysql /var/teletraan/tools/deploydb.sh
 ```
- - (optional) Upgrade database (When there is a DB schema change or pull a new version)
+ - (optional) **Upgrade database** (When there is a DB schema change or pull a new version)
 ```
  $ docker exec teletraan_mysql /var/teletraan/tools/upgrade.sh
 ```
