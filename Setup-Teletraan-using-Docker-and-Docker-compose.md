@@ -28,4 +28,4 @@ This is the instructions for setting up Teletraan for development using docker a
 ```
  $ docker exec teletraan_mysql /var/teletraan/tools/upgrade.sh
 ```
-Access http://localhost:8888 to start use Teletraan on your local development environment. 
+With Teletraan server and Deploy Board running, you can now checkout the Teletraan UI at the default local address.
