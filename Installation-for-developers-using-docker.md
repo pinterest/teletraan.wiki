@@ -1,4 +1,4 @@
-This is the instruction for setting up Teletraan for development using docker and docker-compose. By executing docker-compose command, it will bring up teletraan server, deployboard and database (optional) the same time. 
+This is the instruction for setting up Teletraan for development using docker and docker-compose. By executing docker-compose command, it will bring up teletraan server, deployboard and database (optional) all at the same time. 
 
 ### Clone the Teletraan Repo
 
@@ -22,10 +22,10 @@ We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
   $ cd $TELETRAAN_ROOT/
   $ docker-compose up
 ```
- Alternatively, you could start Teletraan without database. Teletraan will use a file-based embedded database in this case. Notice you do not need to provision and upgrade database if you choose to use the embedded database. 
+ Alternatively, you could start Teletraan without database. Teletraan will use a file-based embedded database in this case. Notice you do not need to **provision database** and **upgrade database** if you choose to use the embedded database. 
 ```
   $ cd $TELETRAAN_ROOT/
-  $ docker-compose -f docker-compose-no-db.yml up
+  $ export UID && docker-compose -f docker-compose-no-db.yml up
 ```
  - (optional) **Provision database** (Only required on first time)
 ```
