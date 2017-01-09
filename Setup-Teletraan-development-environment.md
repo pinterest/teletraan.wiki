@@ -8,9 +8,7 @@ Teletraan could be run on environment support Java and Python. For development, 
 We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
 
 ### Setup Teletraan service and Deploy board 
-## Setup Teletraan in Docker
-
-https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-using-Docker-and-Docker-compose
+- [Setup Teletraan in Docker] (https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-using-Docker-and-Docker-compose)
 
 ## Setup Teletraan in Vagrant
 
