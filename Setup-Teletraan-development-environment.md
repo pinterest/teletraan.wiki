@@ -1,8 +1,4 @@
-### Installation
-
-Teletraan can be run on Mac OS X and Linux. 
-
-This is the installation guide for setting up Teletraan for development. The guide is modularized into Teletraan server, deploy board, and deploy agent.
+Teletraan could be run on environment support Java and Python. For development, one could set up Teletraan in Docker, Vagrant, or directly on a physical/virtual host.
 
 ### Clone the Teletraan Repo
 
@@ -11,15 +7,16 @@ This is the installation guide for setting up Teletraan for development. The gui
   ```
 We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
 
-### Develop in Docker
+### Setup Teletraan service and Deploy board 
+## Setup Teletraan in Docker
 
 https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-using-Docker-and-Docker-compose
 
-### Develop in Vagrant
+## Setup Teletraan in Vagrant
 
 https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-using-Vagrant
 
-### Develop directly on host
+## Setup Teletraan directly on host
 
 https://github.com/pinterest/teletraan/wiki/Setup-Teletraan-directly-on-host
 
