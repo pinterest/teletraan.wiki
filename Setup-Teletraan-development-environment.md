@@ -12,7 +12,7 @@ Teletraan could be run on environment support Java and Python. For development, 
 ### Access Teletraan
 With Teletraan server and Deploy Board running, you can now checkout the Teletraan UI [at the default local address](http://127.0.0.1:8888/).
 
-### How to upgrade DB schema
+### Upgrade DB schema
 - **Be sure to backup your DB before schema upgrade** Once you sync up to the latest code, or the specific SHA, simply run tools/mysql/upgrade should be enough.  
 ```
 cd teletraan/tools/mysql
