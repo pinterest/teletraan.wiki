@@ -1,13 +1,4 @@
-This is the instruction for setting up Teletraan for development using docker and docker-compose. By executing docker-compose command, it will bring up teletraan server, deployboard and database (optional) all at the same time. 
-
-### Clone the Teletraan Repo
-
-  ```
-  $ git clone https://github.com/pinterest/teletraan.git
-  ```
-We assume $TELETRAAN_ROOT points to the teletraan code base in this doc.
-
-### Develop with Docker Compose
+This is the instructions for setting up Teletraan for development using docker and docker-compose. By executing docker-compose command, it will bring up teletraan server, deployboard and database (optional) all at the same time. 
 
 - **Install [Java 8] (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) and [Maven](https://maven.apache.org/download.cgi)**
   Java and Maven are used to compile Teletraan server code
