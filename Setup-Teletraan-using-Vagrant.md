@@ -31,15 +31,3 @@ We do not recommend to run this script in production. See [Integrate with Teletr
   $ ./run.sh start
   ```
 We do not recommend to run this script in production. See [Integrate with Teletraan](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan) for more details on running Teletraan in production.
-
-- **Access Teletraan**:
-
-  With Teletraan server and Deploy Board running, you can now checkout the Teletraan UI [at the default local address](http://127.0.0.1:8888/).
-
-- (optional) **Setup and Run Deploy Agent**
-  ```
-  cd teletraan/deploy-agent
-  python setup.py build --force
-  sudo python setup.py install --force
-  ```
-This instruction is used only for development purpose. To install and run deploy agents on each of your production machines, see [Integrate with Teletraan](https://github.com/pinterest/teletraan/wiki/Integrate-with-Teletraan) for more details
