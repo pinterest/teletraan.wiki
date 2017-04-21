@@ -37,11 +37,11 @@
 
 ### Maintainers
 - [Baogang Song](https://github.com/sbaogang)
-- [Ming Hao] (https://github.com/haom-pinterest)
-- [Lida Li] (https://github.com/lilida)
-- [Suli Xu] (https://github.com/sulixu)
-- [Saurabh Joshi] (https://github.com/sjoshi6)
-- [Yongwen Xu] (https://github.com/yongwen)
+- [Ming Hao](https://github.com/haom-pinterest)
+- [Lida Li](https://github.com/lilida)
+- [Suli Xu](https://github.com/sulixu)
+- [Saurabh Joshi](https://github.com/sjoshi6)
+- [Yongwen Xu](https://github.com/yongwen)
 
 
 ### Past Maintainers
