@@ -30,6 +30,7 @@
 * [Creating script tokens](https://github.com/pinterest/teletraan/wiki/Creating-script-tokens)
 * [Setting a build as bad](https://github.com/pinterest/teletraan/wiki/How-to-mark-a-build-as-bad)
 * [Delete environments and stages](https://github.com/pinterest/teletraan/wiki/Delete-environs-and-stages)
+* [Setting up auto rollback with External Alerts]
 
 ### Service API doc
 * [API documentation information](https://github.com/pinterest/teletraan/wiki/API-documentation-info)
