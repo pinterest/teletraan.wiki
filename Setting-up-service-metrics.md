@@ -9,7 +9,7 @@ YourEnvironment -> Configure -> Metrics
 2) **Select 'Add Metric'.**
 <img src="https://github.com/pinterest/teletraan/blob/master/docs/misc/images/AddMetric.png" width="600px" height="150px">
 
-3) **page the HTML link to your dashboard on your visibility platform
+3) **On the popup modal choose the "Dashboard" label and provide the HTML link to your dashboard on your visibility platform
  
 # Gauge
 The gauges reflect the very latest datapoint available from a specified url. This is useful for near real-time monitoring during a deploy.
