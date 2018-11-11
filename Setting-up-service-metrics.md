@@ -1,10 +1,24 @@
-Teletraan offers the ability to specify metrics in the form of gauges on an environment's page. The gauges reflect the very latest datapoint available from a specified url. This is useful for near real-time monitoring during a deploy.
+Teletraan offers the ability to specify metrics on an environment's page. You can specify a dashboard link to an existing dashboard from your visibility platform, or create a gauge visualization.  
+
+# Dashboard
+To provide a link to an existing dashboard:
+1) **Navigate to the Customize Metrics Page.**
+
+YourEnvironment -> Configure -> Metrics
+
+2) **Select 'Add Metric'.**
+<img src="https://github.com/pinterest/teletraan/blob/master/docs/misc/images/AddMetric.png" width="600px" height="150px">
+
+3) **page the HTML link to your dashboard on your visibility platform
+ 
+# Gauge
+The gauges reflect the very latest datapoint available from a specified url. This is useful for near real-time monitoring during a deploy.
 
 ![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/TeletraanMetricsGauges.png)
 
 1) **Navigate to the Customize Metrics Page.**
 
-YourEnvironment -> Configure -> Customize metrics
+YourEnvironment -> Configure -> Metrics
 
 2) **Select 'Add Metric'.**
 <img src="https://github.com/pinterest/teletraan/blob/master/docs/misc/images/AddMetric.png" width="600px" height="150px">
