@@ -38,17 +38,16 @@
 
 ### Maintainers
 - [Baogang Song](https://github.com/sbaogang)
-- [Ming Hao](https://github.com/haom-pinterest)
 - [Lida Li](https://github.com/lilida)
 - [Suli Xu](https://github.com/sulixu)
 - [Saurabh Joshi](https://github.com/sjoshi6)
 - [Yongwen Xu](https://github.com/yongwen)
 
-
 ### Past Maintainers
 - [Jinru He](https://github.com/jinruh)
 - [Nick DeChant](https://github.com/nickdechant)
 - [Linda Lo](https://github.com/yujunglo)
+- [Ming Hao](https://github.com/haom-pinterest)
 
 ### Contributing
 - [Contributors](https://github.com/pinterest/teletraan/blob/master/AUTHORS.md)
