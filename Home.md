@@ -37,8 +37,8 @@
 * [Markdown documentation in Teletraan repo](https://github.com/pinterest/teletraan/tree/master/docs/api)
 
 ### Maintainers
-- [Rainie Li](https://github.com/lixmgl) 
--[Yongwen Xu](https://github.com/yongwen)
+- [Rainie Li](https://github.com/lixmgl)
+- [Yongwen Xu](https://github.com/yongwen)
 - [Euccas Chen](https://github.com/euccas)
 - [Tobi Ogunnaike](https://github.com/tobicodes)
 - [edenjnbaptiste-pinterest](https://github.com/edenjnbaptiste-pinterest)
