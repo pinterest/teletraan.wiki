@@ -37,14 +37,10 @@
 * [Markdown documentation in Teletraan repo](https://github.com/pinterest/teletraan/tree/master/docs/api)
 
 ### Maintainers
-- [Rainie Li](https://github.com/lixmgl)
+- [Ankit Shah] (https://github.com/ankilosaurus)
 - [Yongwen Xu](https://github.com/yongwen)
-- [Euccas Chen](https://github.com/euccas)
 - [Tobi Ogunnaike](https://github.com/tobicodes)
 - [edenjnbaptiste-pinterest](https://github.com/edenjnbaptiste-pinterest)
-- [TheLat](https://github.com/TheLat)
-- [Baogang Song](https://github.com/sbaogang)
-- [Lida Li](https://github.com/lilida)
 
 ### Past Maintainers
 - [Jinru He](https://github.com/jinruh)
@@ -53,6 +49,11 @@
 - [Ming Hao](https://github.com/haom-pinterest)
 - [Saurabh Joshi](https://github.com/sjoshi6)
 - [Suli Xu](https://github.com/sulixu)
+- [Rainie Li](https://github.com/lixmgl)
+- [Euccas Chen](https://github.com/euccas)
+- [TheLat](https://github.com/TheLat)
+- [Lida Li](https://github.com/lilida)
+- [Baogang Song](https://github.com/sbaogang)
 
 ### Contributing
 - [Contributors](https://github.com/pinterest/teletraan/blob/master/AUTHORS.md)
