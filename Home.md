@@ -37,7 +37,7 @@
 * [Markdown documentation in Teletraan repo](https://github.com/pinterest/teletraan/tree/master/docs/api)
 
 ### Maintainers
-- [Ankit Shah] (https://github.com/ankilosaurus)
+- [Ankit Shah](https://github.com/ankilosaurus)
 - [Yongwen Xu](https://github.com/yongwen)
 - [Tobi Ogunnaike](https://github.com/tobicodes)
 - [edenjnbaptiste-pinterest](https://github.com/edenjnbaptiste-pinterest)
