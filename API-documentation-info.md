@@ -14,7 +14,7 @@ Note: You will need to specify your Teletraan server url in the first field with
 
 Teletraan uses Swagger to document its RESTful API. We have included Swagger2Markup to generate new API docs from the swagger.json output should you make some changes!
 
-Note: You need Python installed to run the generation script.
+Note: You need Python installed to run the generation script. Also, make sure the application is up and running.
 
 1) Go to the docs_generator directory.
 ```
@@ -26,7 +26,7 @@ $ cd teletraan/docs/docs_generator
 $ ./gradlew build
 ```
 
-3) Run the docs generation script. Teletraan server will need to be running and you will want to include the url to the swagger.json file. This is found by appending /swagger.json to the url of your teletraan server (example: http://localhost:8080/swagger.json). 
+3) Run the docs generation script. Teletraan server will need to be running and you will want to include the url to the swagger.json file. This is found by appending /swagger.json to the url of your teletraan server (example: http://localhost:8080/swagger.json).
 
 ```
 $ python generate_api_docs.py http://localhost:8080/swagger.json
