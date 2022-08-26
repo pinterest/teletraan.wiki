@@ -14,7 +14,12 @@ Note: You will need to specify your Teletraan server url in the first field with
 
 Teletraan uses Swagger to document its RESTful API. We have included Swagger2Markup to generate new API docs from the swagger.json output should you make some changes!
 
-Note: You need Python installed to run the generation script. Also, make sure the application is up and running.
+Note: You need Python installed to run the generation script.
+
+0) Make sure the application is up and running. Such as
+```
+teletraan$ docker-compose -f docker-compose.yml up
+```
 
 1) Go to the docs_generator directory.
 ```
