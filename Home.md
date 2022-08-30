@@ -39,10 +39,11 @@
 ### Maintainers
 - [Ankit Shah](https://github.com/ankilosaurus)
 - [Yongwen Xu](https://github.com/yongwen)
-- [Tobi Ogunnaike](https://github.com/tobicodes)
-- [edenjnbaptiste-pinterest](https://github.com/edenjnbaptiste-pinterest)
+- [Tyler Ouyang](https://github.com/tylerwowen)
 
 ### Past Maintainers
+- [Tobi Ogunnaike](https://github.com/tobicodes)
+- [edenjnbaptiste-pinterest](https://github.com/edenjnbaptiste-pinterest)
 - [Jinru He](https://github.com/jinruh)
 - [Nick DeChant](https://github.com/nickdechant)
 - [Linda Lo](https://github.com/yujunglo)
