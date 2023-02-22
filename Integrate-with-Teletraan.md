@@ -33,7 +33,7 @@ Deploy agent is restarting the service. Could be just start, if service has alre
 * **POST_RESTART**   
 After deploy agent restart the service. Usually this is the time to warm up cache, run smoke tests or any sanity check, register back load-balancer or service discovery, and start to receive traffic etc.  
 * **STOPPING**  
-Deploy Agent is shutting down the service. This script is executed when the *host is being terminated* and not when the running service is being stopped. Thus it is the last chance to manage the service. Note that this is different from the *RESTARTING* script. 
+Deploy Agent is shutting down the service. This script is executed when the *host is being terminated* and not when the running service is being stopped or restarted. Thus it is the last chance to manage the service.
 
 Although being referred as Deploy Scripts, they can be written in any programming language, as long as they are executable. Also, even though we provided some recommendations above regard what each script should do, but you are free to use them to do just about anything you need. Sky is the limit when it comes to these Deploy Scripts. 
   
