@@ -15,3 +15,6 @@
     * A real example, to disable auto deploy between utc midnight and utc 8 am, set the schedule as: * * 0,8-23 * * ?
 * If set Queue Size to 1, the latest build or deploy in the promote queue will be chosen; otherwise, the nth build from the top in the promote queue will be chosen.
 ![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/PromoteConfig.png)
+
+* Common issue
+1. Make sure the branch in the stage configuration matches the branch of builds. 
