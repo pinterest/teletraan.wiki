@@ -1,3 +1,4 @@
+# Steps
 * Navigate to your environment, click "Configure", and then "Auto Deploy".
 * Select AUTO in 'Promote Type'.
 ![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/AutoPromoteSelection.png)
@@ -16,5 +17,5 @@
 * If set Queue Size to 1, the latest build or deploy in the promote queue will be chosen; otherwise, the nth build from the top in the promote queue will be chosen.
 ![](https://github.com/pinterest/teletraan/blob/master/docs/misc/images/PromoteConfig.png)
 
-* Common issue
+# Common issues
 1. Make sure the branch in the stage configuration matches the branch of builds. 
