@@ -38,6 +38,7 @@
 
 ### Maintainers
 - [Yongwen Xu](https://github.com/yongwen)
+- [Anh Nguyen](https://github.com/ntascii)
 - [Tyler Ouyang](https://github.com/tylerwowen)
 - [Trent Robbins](https://github.com/robbintt/)
 
