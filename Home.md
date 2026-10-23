@@ -56,7 +56,6 @@
 - [Euccas Chen](https://github.com/euccas)
 - [TheLat](https://github.com/TheLat)
 - [Lida Li](https://github.com/lilida)
-- [Baogang Song](https://github.com/sbaogang)
 
 ### Contributing
 - [Contributors](https://github.com/pinterest/teletraan/blob/master/AUTHORS.md)
